@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>{{ brand.name }} · slide {{ slide.index }}/{{ total }}</title>
+<style>
+{% include "shared/styles.css" %}
+</style>
+</head>
+<body>
+  <section class="slide {% block slide_class %}{% endblock %} {{ style.frame_class }} {{ style.chrome_class }} {{ style.bg_class }}{% if assets.slide_bg_uri %} has-bg{% endif %}">
+    {% if assets.slide_bg_uri %}
+    <div class="photo-bg" style="background-image: url('{{ assets.slide_bg_uri }}');"></div>
+    <div class="photo-overlay"></div>
+    {% endif %}
+    {% if style.frame_name == 'corners' %}
+    <span class="cornerDeco tl"></span><span class="cornerDeco tr"></span>
+    <span class="cornerDeco bl"></span><span class="cornerDeco br"></span>
+    {% endif %}
+    {% if style.chrome_name in ('editorial', 'minimal') %}
+    <div class="topPill">{{ "%02d"|format(slide.index) }} / {{ "%02d"|format(total) }}</div>
+    {% endif %}
+    <div class="safe">
+      {% if style.chrome_name == 'classic' %}
+      <div class="brandStrip">
+        <div class="mark">
+          {% if assets.logo_uri %}<img src="{{ assets.logo_uri }}" alt="{{ brand.name }}" />{% else %}<span class="name">{{ brand.name }}</span>{% endif %}
+        </div>
+        <div class="idx">{{ "%02d"|format(slide.index) }} / {{ "%02d"|format(total) }}</div>
+      </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+    {% if style.chrome_name == 'classic' %}
+    <div class="footStrip">
+      <span class="rule"></span>
+      <span class="progressMark">{{ "%02d"|format(slide.index) }} / {{ "%02d"|format(total) }}</span>
+    </div>
+    {% elif style.chrome_name == 'editorial' %}
+    <div class="footEditorial">
+      <span class="handle">{{ brand.handle }}</span>
+      <span class="swipe">{{ brand.swipe_hint }} <span class="arrow">→</span></span>
+    </div>
+    {% endif %}
+  </section>
+</body>
+</html>

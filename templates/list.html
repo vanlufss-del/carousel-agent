@@ -1,0 +1,19 @@
+{% extends "shared/base.html" %}
+{% block slide_class %}list{% endblock %}
+{% block content %}
+  {% if slide.eyebrow %}<span class="stamp outline" style="margin-bottom:18px">{{ slide.eyebrow }}</span>{% endif %}
+  <h2 class="head-L">{{ slide.title | gold_hi }}</h2>
+  {% if slide.body %}<p class="body routeNote">{{ slide.body }}</p>{% endif %}
+  <div class="route">
+    {% for item in (slide.items or []) %}
+      {% set parts = split_item(item) %}
+      <div class="routeStep">
+        <div class="n">{{ "%02d"|format(loop.index) }}</div>
+        <div class="t">
+          <strong>{{ parts[0] }}</strong>
+          {% if parts[1] %}<span>{{ parts[1] }}</span>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

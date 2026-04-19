@@ -1,0 +1,13 @@
+{% extends "shared/base.html" %}
+{% block slide_class %}cta{% endblock %}
+{% block content %}
+  <div class="stack">
+    {% if slide.eyebrow %}<span class="stamp outline">{{ slide.eyebrow }}</span>{% endif %}
+    <h2 class="title">{{ slide.title | gold_hi }}</h2>
+    {% if slide.body %}<p class="lead">{{ slide.body }}</p>{% endif %}
+    <div class="ctaRow">
+      <span class="kw">{{ slide.keyword or brand.name }}</span>
+      <span class="ct">{{ (slide.cta_text or slide.body or 'Пиши в комментариях — отвечу.') | safe }}</span>
+    </div>
+  </div>
+{% endblock %}

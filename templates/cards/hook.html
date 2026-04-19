@@ -1,0 +1,5 @@
+{% extends "cards/base.html" %}
+{% block content %}
+  <h2 class="wide-title">{{ slide.title | gold_accent }}</h2>
+  {% if slide.body %}<p class="intro">{{ slide.body }}</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config/brand_config.yaml:/app/config/brand_config.yaml:ro
+      - ./assets:/app/assets:ro
+      - ./tmp:/app/tmp
