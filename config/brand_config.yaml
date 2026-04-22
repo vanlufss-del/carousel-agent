@@ -2,157 +2,89 @@ brand:
   name: "PRIBYTOK"
   tagline: "система трейдера"
   handle: "@pribytok"
-  swipe_hint: "Листай дальше"
-  voice:
-    tone:
-      - "уверенный"
-      - "без воды"
-      - "прямой"
-      - "без восклицаний"
-    avoid:
-      - "канцелярит"
-      - "восклицания подряд"
-      - "вода, метафоры ради красоты"
-      - "обещания 100% прибыли"
 
-content_limits:
-  title_max_chars: 55
-  body_max_chars: 260
-  list_max_items: 4
-  list_item_max_chars: 140
-  list_item_title_max_chars: 32
-  quote_max_chars: 160
-  eyebrow_max_chars: 28
-  cta_text_max_chars: 180
-  keyword_max_chars: 18
-  total_slides:
-    min: 5
-    max: 10
-  target_slides_default: 6
+input_limits:
+  min_chars: 200
+  max_chars: 5000
 
-presets:
-  default: standard
-
-  standard:
-    label: "Стандарт"
-    description: "Сбалансированная карусель, 6 слайдов."
-    target_slides: 6
-    limits: {}
-    tone_hint: ""
-
-  teaser:
-    label: "Тизер"
-    description: "Короткий заряд, 4 слайда. Резкие заголовки, минимум текста."
-    target_slides: 4
-    limits:
-      title_max_chars: 45
-      body_max_chars: 160
-      list_max_items: 3
-      list_item_max_chars: 100
-      list_item_title_max_chars: 28
-      quote_max_chars: 110
-      cta_text_max_chars: 130
-    tone_hint: "Формат teaser: короткие бьющие тезисы. Минимум слов, максимум удара. Никаких развёрнутых объяснений — только суть."
-
-  deep:
-    label: "Глубокий разбор"
-    description: "Подробная лекция, 10 слайдов. Больше текста, примеры, нюансы."
-    target_slides: 10
-    limits:
-      body_max_chars: 420
-      list_item_max_chars: 200
-      list_max_items: 5
-    tone_hint: "Формат deep: развёрнутое объяснение темы. Читатель должен разобраться без внешних источников. Допустимы примеры, детали, нюансы. Не бойся длинных body."
-
-  quote-heavy:
-    label: "Цитатник"
-    description: "Акцент на сильные тезисы, 7 слайдов, не меньше 3 цитат."
-    target_slides: 7
-    limits:
-      quote_max_chars: 180
-    tone_hint: "Формат quote-heavy: не меньше 3 слайдов quote вперемешку с list/hook. Каждая цитата — законченный сильный тезис, который можно вырвать из контекста и он будет бить."
-
-  list-only:
-    label: "Списки"
-    description: "Практичная инструкция, 6 слайдов, в основном списки."
-    target_slides: 6
-    limits:
-      list_max_items: 5
-    tone_hint: "Формат list-only: почти все средние слайды — list с 3–5 пунктами. Quote используй максимум один раз и только если цитата реально сильная. Акцент на пошаговой практике."
-
-themes:
-  default: classic
-  order: [classic, editorial, cards]
-
-  classic:
-    label: "Классика"
-    description: "Золотая рамка, лого + счётчик сверху, тёмный фон."
-    template_dir: ""          # use root templates/
-    frame: "frame-full"
-    chrome: "chrome-classic"
-    bg: "bg-dark"
-
-  editorial:
-    label: "Редакционный"
-    description: "Без рамки, @хэндл и «Листай дальше» снизу, чередование тёмный/светлый."
-    template_dir: ""
-    frame: "frame-none"
-    chrome: "chrome-editorial"
-    bg: "bg-alternate"
-
-  cards:
-    label: "Карточки"
-    description: "Скруглённые слайды, logo-chip, карточные раскладки, финальный градиент на CTA."
-    template_dir: "cards"     # templates/cards/*.html
+carousel_limits:
+  min_slides: 3
+  max_slides: 10
 
 llm:
-  model: "gpt-4o-mini"
   temperature: 0.7
-  max_output_tokens: 1800
+  max_output_tokens: 4000
 
-visual:
-  canvas:
-    width: 1080
-    height: 1350
-  colors:
-    bg: "#0D0D0D"
-    bg_soft: "#141414"
-    bg_light: "#F4EFE6"
-    fg: "#F4F1EB"
-    fg_dark: "#151515"
-    muted: "rgba(244,241,235,0.76)"
-    muted_dark: "rgba(21,21,21,0.72)"
-    gold: "#E8A838"
-    gold_strong: "#F5B731"
-    accent: "#F3BF55"
-    stroke: "rgba(255,255,255,0.08)"
-  fonts:
-    heading:
-      family: "Oswald"
-      weights: [500, 600, 700]
-    body:
-      family: "Manrope"
-      weights: [400, 500, 700, 800]
-    mono:
-      family: "JetBrains Mono"
-      weights: [400, 700]
-  assets:
-    logo: "/app/assets/img/logo.png"
-    bg_dark: "/app/assets/img/bg-dark.jpg"
-    bg_light: "/app/assets/img/bg-light.jpg"
+renderer:
+  mode_default: preview
 
-render:
-  preview:
-    width: 1080
-    height: 1350
-    scale: 0.5
-    quality: 80
-  final:
-    width: 1080
-    height: 1350
-    scale: 2
-  timeout_ms: 30000
-  max_retries: 1
+# ---- Формат карусели: какие пресеты и в каком порядке ----
+# Каждый формат — рецепт из 22 пресетов pribytok-carousel.
+# allowed_presets: [] означает «все 22 разрешены» (режим auto).
+formats:
+  default: auto
+  order: [auto, news, chart, tutorial, compare, manifest, tools, case]
 
-telegram:
-  media_group_max: 10
+  auto:
+    label: "🤖 AI выберет"
+    description: "Нейронка подбирает пресеты под содержание"
+    allowed_presets: []
+    suggested_sequence: []
+    target_slides: 7
+    hint: "Свободный режим. Анализируй текст и выбирай самые подходящие пресеты из каталога. Обычная структура: обложка → 4–5 контентных → CTA."
+
+  news:
+    label: "📰 Новость"
+    description: "Разбор новости или события"
+    allowed_presets: [01-cover-hero, 13-news-reaction, 18-kpi-hero, 04-compare-bad-good, 06-quote, 15-x-quote, 16-tg-repost, 07-cta]
+    suggested_sequence: [01-cover-hero, 13-news-reaction, 18-kpi-hero, 04-compare-bad-good, 06-quote, 07-cta]
+    target_slides: 6
+    hint: "Разбор новости. Второй слайд обязательно 13-news-reaction с реальным источником (Bloomberg/Reuters/ФРС/Coindesk). Одна цифра в 18-kpi-hero. Вывод в 06-quote."
+
+  chart:
+    label: "📊 График/числа"
+    description: "Технический разбор, метрики, KPI"
+    allowed_presets: [01-cover-hero, 10-chart-showcase, 18-kpi-hero, 02-stat-grid, 20-timeline, 06-quote, 07-cta]
+    suggested_sequence: [01-cover-hero, 10-chart-showcase, 18-kpi-hero, 02-stat-grid, 06-quote, 07-cta]
+    target_slides: 6
+    hint: "Разбор цифр или графика. 10-chart-showcase требует изображения (chart_image) — если нет, замени на 02-stat-grid."
+
+  tutorial:
+    label: "🎓 Туториал"
+    description: "Пошаговая инструкция"
+    allowed_presets: [01-cover-hero, 05-steps, 11-tutorial-3-steps, 03-checklist-2x2, 06-quote, 07-cta]
+    suggested_sequence: [01-cover-hero, 05-steps, 03-checklist-2x2, 07-cta]
+    target_slides: 5
+    hint: "Пошаговый туториал. 11-tutorial-3-steps требует скринов — если нет, используй 05-steps."
+
+  compare:
+    label: "⚔️ Сравнение"
+    description: "Противопоставление подходов/продуктов"
+    allowed_presets: [01-cover-hero, 04-compare-bad-good, 21-vs, 17-before-after, 06-quote, 07-cta]
+    suggested_sequence: [01-cover-hero, 04-compare-bad-good, 21-vs, 06-quote, 07-cta]
+    target_slides: 5
+    hint: "Сравнение двух подходов. Используй 04-compare-bad-good (текстовый) ИЛИ 21-vs (с лого продуктов), не оба."
+
+  manifest:
+    label: "📢 Манифест"
+    description: "Тезисы, правила, философия"
+    allowed_presets: [01-cover-hero, 22-manifest, 06-quote, 18-kpi-hero, 04-compare-bad-good, 07-cta]
+    suggested_sequence: [01-cover-hero, 22-manifest, 06-quote, 07-cta]
+    target_slides: 4
+    hint: "Манифест. Короткие сильные тезисы. 22-manifest — центральный пресет с 4 нумерованными пунктами."
+
+  tools:
+    label: "🛠 Подборка"
+    description: "Набор инструментов или источников"
+    allowed_presets: [01-cover-hero, 12-tool-roundup, 14-concept-map, 06-quote, 07-cta]
+    suggested_sequence: [01-cover-hero, 12-tool-roundup, 06-quote, 07-cta]
+    target_slides: 4
+    hint: "Подборка инструментов. 12-tool-roundup содержит 4 карточки 2×2."
+
+  case:
+    label: "💼 Кейс"
+    description: "История трансформации, отзыв"
+    allowed_presets: [01-cover-hero, 08-split-photo, 17-before-after, 19-testimonial, 18-kpi-hero, 06-quote, 07-cta]
+    suggested_sequence: [08-split-photo, 17-before-after, 19-testimonial, 18-kpi-hero, 07-cta]
+    target_slides: 5
+    hint: "Кейс трансформации. Обложка 08-split-photo лучше с реальным фото ученика — если фото нет, используй 01-cover-hero."

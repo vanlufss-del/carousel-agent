@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>{{counter}} · {{kicker}}</title>
+<link rel="stylesheet" href="../brand/brand.css" />
+</head>
+<body>
+<article class="slide dark">
+  <div class="split">
+    {{#photo}}
+    <div class="photo filled"><img src="{{.}}" alt="" /></div>
+    {{/photo}}
+    {{^photo}}
+    <div class="photo">
+      <div class="ph-label"><span class="ico">◼</span><span class="lbl">Photo</span><span class="dim">540×1350</span></div>
+    </div>
+    {{/photo}}
+    <div class="pane-r">
+      <div class="topline">
+        <div class="logo">{{logo}}</div>
+        <div class="counter">{{counter}}</div>
+      </div>
+      <div class="copy">
+        <div class="kicker">{{kicker}}</div>
+        <h2 class="titleL">{{{title_html}}}</h2>
+        <p class="lead">{{lead}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="progress"><div class="bar"><span style="width:{{progress_pct}}%"></span></div><div class="label">{{counter}}</div></div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</article>
+</body>
+</html>

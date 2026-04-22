@@ -17,6 +17,16 @@ venv/
 tmp/
 !tmp/.gitkeep
 
+# Node
+node_modules/
+npm-debug.log*
+
+# Rendered smoke / previews
+pribytok-carousel-skill/pribytok-carousel/output/
+renderer/test-*.json
+renderer/test-*.jpg
+renderer/test-*.png
+
 # IDE / OS
 .vscode/
 .idea/

@@ -1,9 +1,0 @@
-{% extends "shared/base.html" %}
-{% block slide_class %}hook{% endblock %}
-{% block content %}
-  <div class="stack">
-    {% if slide.eyebrow %}<span class="stamp">{{ slide.eyebrow }}</span>{% endif %}
-    <h1 class="title">{{ slide.title | gold_hi }}</h1>
-    {% if slide.body %}<p class="lead">{{ slide.body }}</p>{% endif %}
-  </div>
-{% endblock %}

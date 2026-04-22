@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>{{counter}} · {{kicker}}</title>
+<link rel="stylesheet" href="../brand/brand.css" />
+</head>
+<body>
+<article class="slide dark">
+  <div class="safe">
+    <div class="topline">
+      <div class="logo">{{logo}}</div>
+      <div class="counter">{{counter}}</div>
+    </div>
+    <div class="copy">
+      <div class="kicker">{{kicker}}</div>
+    </div>
+    <div class="tg-card">
+      <div class="tg-head">
+        {{#channel_logo}}
+        <div class="tg-avatar photo filled"><img src="{{.}}" alt="" /></div>
+        {{/channel_logo}}
+        {{^channel_logo}}
+        <div class="tg-avatar photo"></div>
+        {{/channel_logo}}
+        <div class="tg-name">
+          <div class="nm">{{channel_name}}{{#channel_verified}}<svg viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.3 1.1 2.8 2.8 1.1-.3 3L23 12l-1.8 2.4.3 3-2.8 1.1-1.1 2.8-3-.3L12 23l-2.4-1.8-3 .3-1.1-2.8-2.8-1.1.3-3L1 12l1.8-2.4-.3-3 2.8-1.1 1.1-2.8 3 .3L12 2z"/></svg>{{/channel_verified}}</div>
+          <div class="un">{{channel_handle}}</div>
+        </div>
+        {{#time}}<div class="tg-time">{{.}}</div>{{/time}}
+      </div>
+      <p class="tg-text">{{{text_html}}}</p>
+      <div class="tg-react">
+        {{#reactions}}<span class="pill">{{.}}</span>{{/reactions}}
+        {{#views}}<span class="views">{{.}}</span>{{/views}}
+      </div>
+    </div>
+    <div class="divider"><div class="ln"></div><div class="lab">Что это значит</div><div class="ln"></div></div>
+    <p class="take">{{{your_take_html}}}</p>
+  </div>
+  <div class="progress"><div class="bar"><span style="width:{{progress_pct}}%"></span></div><div class="label">{{counter}}</div></div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</article>
+</body>
+</html>

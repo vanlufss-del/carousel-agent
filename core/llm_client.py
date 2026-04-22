@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from typing import Any
 
 import structlog
 from openai import AsyncOpenAI
@@ -18,45 +17,6 @@ from .models import SlideDeck, TokenUsage
 
 log = structlog.get_logger(__name__)
 
-SLIDE_DECK_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["slides"],
-    "properties": {
-        "slides": {
-            "type": "array",
-            "minItems": 3,
-            "maxItems": 12,
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": [
-                    "index", "template_type", "title",
-                    "body", "items", "author",
-                    "eyebrow", "keyword", "cta_text",
-                ],
-                "properties": {
-                    "index": {"type": "integer", "minimum": 1, "maximum": 20},
-                    "template_type": {
-                        "type": "string",
-                        "enum": ["hook", "quote", "list", "cta"],
-                    },
-                    "title": {"type": "string", "minLength": 1},
-                    "body": {"type": ["string", "null"]},
-                    "items": {
-                        "type": ["array", "null"],
-                        "items": {"type": "string"},
-                    },
-                    "author": {"type": ["string", "null"]},
-                    "eyebrow": {"type": ["string", "null"]},
-                    "keyword": {"type": ["string", "null"]},
-                    "cta_text": {"type": ["string", "null"]},
-                },
-            },
-        }
-    },
-}
-
 
 class LLMClient:
     def __init__(self) -> None:
@@ -70,7 +30,7 @@ class LLMClient:
         system_prompt: str,
         user_prompt: str,
         temperature: float = 0.7,
-        max_output_tokens: int = 1800,
+        max_output_tokens: int = 4000,
     ) -> tuple[SlideDeck, TokenUsage]:
         async for attempt in AsyncRetrying(
             stop=stop_after_attempt(3),
@@ -87,14 +47,7 @@ class LLMClient:
                     ],
                     temperature=temperature,
                     max_tokens=max_output_tokens,
-                    response_format={
-                        "type": "json_schema",
-                        "json_schema": {
-                            "name": "SlideDeck",
-                            "schema": SLIDE_DECK_SCHEMA,
-                            "strict": True,
-                        },
-                    },
+                    response_format={"type": "json_object"},
                 )
                 content = resp.choices[0].message.content or "{}"
                 data = json.loads(content)

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>{{counter}} · {{kicker}}</title>
+<link rel="stylesheet" href="../brand/brand.css" />
+</head>
+<body>
+<article class="slide dark">
+  <div class="safe">
+    <div class="topline">
+      <div class="logo">{{logo}}</div>
+      <div class="counter">{{counter}}</div>
+    </div>
+    <div class="copy">
+      <div class="kicker">{{kicker}}</div>
+    </div>
+    <div class="x-card">
+      <div class="x-head">
+        {{#avatar}}
+        <div class="x-avatar photo filled"><img src="{{.}}" alt="" /></div>
+        {{/avatar}}
+        {{^avatar}}
+        <div class="x-avatar photo"></div>
+        {{/avatar}}
+        <div class="x-name">
+          <div class="nm">{{author}}{{#verified}}<svg viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.3 1.1 2.8 2.8 1.1-.3 3L23 12l-1.8 2.4.3 3-2.8 1.1-1.1 2.8-3-.3L12 23l-2.4-1.8-3 .3-1.1-2.8-2.8-1.1.3-3L1 12l1.8-2.4-.3-3 2.8-1.1 1.1-2.8 3 .3L12 2z"/></svg>{{/verified}}</div>
+          <div class="un">{{handle}}</div>
+        </div>
+        <div class="x-logo"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+      </div>
+      <p class="x-body">{{{body_html}}}</p>
+      <div class="x-meta">
+        {{#views}}<strong>{{.}}</strong><span>просмотров</span>{{/views}}
+        {{#reposts}}<span class="dot"></span><strong>{{.}}</strong><span>репостов</span>{{/reposts}}
+        {{#likes}}<span class="dot"></span><strong>{{.}}</strong><span>лайков</span>{{/likes}}
+      </div>
+    </div>
+    <div class="divider"><div class="ln"></div><div class="lab">Что это значит</div><div class="ln"></div></div>
+    <p class="take">{{{your_take_html}}}</p>
+  </div>
+  <div class="progress"><div class="bar"><span style="width:{{progress_pct}}%"></span></div><div class="label">{{counter}}</div></div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</article>
+</body>
+</html>

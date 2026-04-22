@@ -12,12 +12,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
-TEMPLATES_DIR = ROOT / "templates"
-ASSETS_DIR = ROOT / "assets"
 TMP_DIR = ROOT / "tmp"
 
-# Local .env must win over pre-existing shell/system env vars
-# (e.g. stale OPENAI_API_KEY set globally on the user's machine).
+_DEFAULT_SKILL_DIR = ROOT / "pribytok-carousel-skill" / "pribytok-carousel"
+
+# Local .env must win over pre-existing shell/system env vars.
 load_dotenv(ROOT / ".env", override=True)
 
 
@@ -29,6 +28,8 @@ class Settings(BaseSettings):
     owner_user_id: str = Field("", alias="OWNER_USER_ID")
     log_level: str = Field("INFO", alias="LOG_LEVEL")
     session_ttl_seconds: int = Field(1800, alias="SESSION_TTL_SECONDS")
+    renderer_url: str = Field("http://localhost:3000", alias="RENDERER_URL")
+    skill_dir: str = Field(str(_DEFAULT_SKILL_DIR), alias="SKILL_DIR")
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -39,6 +40,10 @@ class Settings(BaseSettings):
     @property
     def owner_id(self) -> int | None:
         return int(self.owner_user_id) if self.owner_user_id.strip().isdigit() else None
+
+    @property
+    def skill_path(self) -> Path:
+        return Path(self.skill_dir)
 
 
 def load_brand_config() -> dict[str, Any]:
@@ -76,62 +81,51 @@ class BrandConfig:
         self._data = load_brand_config()
         self._system_template = load_system_prompt_template()
 
-    # ---- presets ---------------------------------------------------------
-    def presets(self) -> dict[str, Any]:
-        return self._data.get("presets", {}) or {}
+    # ---- formats --------------------------------------------------------
+    def formats(self) -> dict[str, Any]:
+        return self._data.get("formats", {}) or {}
 
-    def preset_names(self) -> list[str]:
-        return [n for n in self.presets().keys() if n != "default"]
+    def default_format(self) -> str:
+        return str(self.formats().get("default", "auto"))
 
-    def default_preset_name(self) -> str:
-        return str(self.presets().get("default", "standard"))
+    def format_order(self) -> list[str]:
+        order = self.formats().get("order") or []
+        return [f for f in order if f in self.formats()]
 
-    def resolve_preset(self, name: str | None) -> dict[str, Any]:
-        """Return {limits, target_slides, tone_hint, name, label}. Unknown -> default."""
-        presets = self.presets()
-        chosen = name if name in presets and name != "default" else self.default_preset_name()
-        p = presets.get(chosen) or {}
-        base_limits = dict(self._data.get("content_limits", {}))
-        for k, v in (p.get("limits") or {}).items():
-            base_limits[k] = v
-        target = int(p.get("target_slides", base_limits.get("target_slides_default", 6)))
-        base_limits["target_slides_default"] = target
+    def resolve_format(self, name: str | None) -> dict[str, Any]:
+        """Return {name, label, description, allowed_presets, suggested_sequence, target_slides, hint}."""
+        fmts = self.formats()
+        chosen = (
+            name
+            if name in fmts and name not in ("default", "order")
+            else self.default_format()
+        )
+        f = fmts.get(chosen) or {}
         return {
             "name": chosen,
-            "label": str(p.get("label", chosen)),
-            "description": str(p.get("description", "")),
-            "limits": base_limits,
-            "target_slides": target,
-            "tone_hint": str(p.get("tone_hint", "")),
+            "label": str(f.get("label", chosen)),
+            "description": str(f.get("description", "")),
+            "allowed_presets": list(f.get("allowed_presets") or []),
+            "suggested_sequence": list(f.get("suggested_sequence") or []),
+            "target_slides": int(f.get("target_slides", 7)),
+            "hint": str(f.get("hint", "")),
         }
 
-    # ---- themes ----------------------------------------------------------
-    def themes(self) -> dict[str, Any]:
-        return self._data.get("themes", {}) or {}
+    # ---- limits & llm ---------------------------------------------------
+    def input_limits(self) -> tuple[int, int]:
+        il = self._data.get("input_limits", {}) or {}
+        return int(il.get("min_chars", 200)), int(il.get("max_chars", 5000))
 
-    def default_theme(self) -> str:
-        return str(self.themes().get("default", "classic"))
+    def carousel_limits(self) -> tuple[int, int]:
+        cl = self._data.get("carousel_limits", {}) or {}
+        return int(cl.get("min_slides", 3)), int(cl.get("max_slides", 10))
 
-    def theme_order(self) -> list[str]:
-        order = self.themes().get("order") or []
-        return [t for t in order if t in self.themes()]
+    def llm_settings(self) -> dict[str, Any]:
+        return self._data.get("llm", {}) or {}
 
-    def resolve_theme(self, name: str | None) -> dict[str, Any]:
-        """Return {name, label, description, template_dir, frame, chrome, bg}.
-        Unknown theme -> default.
-        """
-        themes = self.themes()
-        chosen = name if name in themes and name not in ("default", "order") else self.default_theme()
-        t = themes.get(chosen) or {}
-        return {
-            "name": chosen,
-            "label": str(t.get("label", chosen)),
-            "description": str(t.get("description", "")),
-            "template_dir": str(t.get("template_dir", "")),
-            "frame": str(t.get("frame", "")),
-            "chrome": str(t.get("chrome", "")),
-            "bg": str(t.get("bg", "")),
-        }
+    def renderer_default_mode(self) -> str:
+        r = self._data.get("renderer", {}) or {}
+        return str(r.get("mode_default", "preview"))
 
 
 BRAND = BrandConfig()

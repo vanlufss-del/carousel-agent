@@ -56,6 +56,11 @@ async def main() -> None:
     sessions = SessionStore(ttl_seconds=settings.session_ttl_seconds)
     pipeline = Pipeline()
     await pipeline.renderer.start()
+    try:
+        health = await pipeline.renderer.health()
+        log.info("renderer.ready", **health)
+    except Exception as e:  # noqa: BLE001
+        log.warning("renderer.health_failed", error=str(e))
 
     if settings.allowed_ids:
         guard = _make_access_guard(settings.allowed_ids)
@@ -67,18 +72,15 @@ async def main() -> None:
     dp.include_router(text_handlers.router)
 
     await bot.set_my_commands([
-        BotCommand(command="start",   description="Начать заново"),
-        BotCommand(command="help",    description="Как работает бот"),
-        BotCommand(command="presets", description="Список пресетов карусели"),
-        BotCommand(command="preset",  description="Выбрать пресет: /preset teaser"),
-        BotCommand(command="style",   description="Конструктор стиля (рамка/шапка/фон)"),
-        BotCommand(command="cancel",  description="Сбросить сессию"),
-        BotCommand(command="reload",  description="Перечитать конфиг (владелец)"),
+        BotCommand(command="start",  description="Начать заново"),
+        BotCommand(command="help",   description="Как работает бот"),
+        BotCommand(command="format", description="Выбрать формат карусели"),
+        BotCommand(command="cancel", description="Сбросить сессию"),
+        BotCommand(command="reload", description="Перечитать конфиг (владелец)"),
     ])
 
-    log.info("bot.starting", model=settings.openai_model)
+    log.info("bot.starting", model=settings.openai_model, renderer=settings.renderer_url)
     try:
-        # aiogram v3: extra kwargs are passed to handlers that declare them.
         await dp.start_polling(bot, sessions=sessions, pipeline=pipeline)
     finally:
         log.info("bot.stopping")

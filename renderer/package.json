@@ -1,0 +1,16 @@
+{
+  "name": "pribytok-renderer",
+  "version": "1.0.0",
+  "description": "HTTP service that renders PRIBYTOK carousel presets (Mustache + Puppeteer) to PNG/JPEG.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mustache": "^4.2.0",
+    "puppeteer": "^24.0.0"
+  }
+}

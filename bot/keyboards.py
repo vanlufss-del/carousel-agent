@@ -10,19 +10,24 @@ def approval_kb() -> InlineKeyboardMarkup:
                 InlineKeyboardButton(text="✅ Ok", callback_data="approve"),
                 InlineKeyboardButton(text="✏️ Правки", callback_data="edit"),
             ],
-            [InlineKeyboardButton(text="✖ Отмена", callback_data="cancel")],
+            [
+                InlineKeyboardButton(text="🔄 Другой формат", callback_data="format:open"),
+                InlineKeyboardButton(text="✖ Отмена", callback_data="cancel"),
+            ],
         ]
     )
 
 
-def theme_kb(current: str) -> InlineKeyboardMarkup:
-    rows = []
-    for i, name in enumerate(BRAND.theme_order(), start=1):
-        t = BRAND.resolve_theme(name)
+def format_kb(current: str) -> InlineKeyboardMarkup:
+    rows: list[list[InlineKeyboardButton]] = []
+    for name in BRAND.format_order():
+        f = BRAND.resolve_format(name)
         mark = "• " if name == current else ""
-        rows.append([InlineKeyboardButton(
-            text=f"{i}. {mark}{t['label']}",
-            callback_data=f"theme:{name}",
-        )])
-    rows.append([InlineKeyboardButton(text="Закрыть", callback_data="theme:close")])
+        rows.append([
+            InlineKeyboardButton(
+                text=f"{mark}{f['label']}",
+                callback_data=f"format:{name}",
+            )
+        ])
+    rows.append([InlineKeyboardButton(text="Закрыть", callback_data="format:close")])
     return InlineKeyboardMarkup(inline_keyboard=rows)

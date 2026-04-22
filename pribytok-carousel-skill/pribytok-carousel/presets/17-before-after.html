@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>{{counter}} · {{kicker}}</title>
+<link rel="stylesheet" href="../brand/brand.css" />
+</head>
+<body>
+<article class="slide dark">
+  <div class="safe">
+    <div class="topline">
+      <div class="logo">{{logo}}</div>
+      <div class="counter">{{counter}}</div>
+    </div>
+    <div class="copy">
+      <div class="kicker">{{kicker}}</div>
+      <h2 class="titleM">{{{title_html}}}</h2>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-cell before">
+        {{#before}}
+        <div class="lbl">{{label}}</div>
+        {{#photo}}
+        <div class="photo filled"><img src="{{.}}" alt="" /></div>
+        {{/photo}}
+        {{^photo}}
+        <div class="photo"><div class="ph-label"><span class="ico">◼</span><span class="lbl">Было</span><span class="dim">450×450</span></div></div>
+        {{/photo}}
+        <div class="cap">
+          <strong>{{name}}</strong>
+          {{desc}}
+        </div>
+        {{/before}}
+      </div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-cell after">
+        {{#after}}
+        <div class="lbl">{{label}}</div>
+        {{#photo}}
+        <div class="photo filled"><img src="{{.}}" alt="" /></div>
+        {{/photo}}
+        {{^photo}}
+        <div class="photo"><div class="ph-label"><span class="ico">◼</span><span class="lbl">Стало</span><span class="dim">450×450</span></div></div>
+        {{/photo}}
+        <div class="cap">
+          <strong>{{name}}</strong>
+          {{desc}}
+        </div>
+        {{/after}}
+      </div>
+    </div>
+    {{#summary_html}}<div class="ba-summary">{{{summary_html}}}</div>{{/summary_html}}
+  </div>
+  <div class="progress"><div class="bar"><span style="width:{{progress_pct}}%"></span></div><div class="label">{{counter}}</div></div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</article>
+</body>
+</html>

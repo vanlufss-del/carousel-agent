@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRIBYTOK · Carousel Catalog · 22 presets</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Oswald:wght@500;600;700&display=swap');
+
+/* ============ TOKENS ============ */
+:root{
+  --gold:#dea033;
+  --gold-2:#f3bf55;
+  --gold-ink:#9e6817;
+  --text:#f4efe7;
+  --muted:rgba(244,239,231,.8);
+  --ink:#111;
+  --muted-ink:rgba(17,17,17,.72);
+  --cream:#f4efe6;
+  --cream-2:#ebe2d3;
+  --line:rgba(255,255,255,.1);
+  --line-ink:rgba(17,17,17,.08);
+  --danger:#ff7b57;
+  --success:#64c788;
+  --shadow:0 30px 90px rgba(0,0,0,.34);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(circle at 20% 0%,rgba(222,160,51,.12),transparent 36%),linear-gradient(180deg,#0a0a0a 0%,#050505 100%);
+  color:var(--text);font-family:"Manrope",Arial,sans-serif;min-height:100vh;
+  padding:0 32px 80px;
+}
+.wrap{max-width:1400px;margin:0 auto;padding-top:48px}
+
+/* ============ HEADER ============ */
+.hdr{margin-bottom:32px}
+.hdr .eyebrow{display:inline-flex;align-items:center;padding:8px 18px;border-radius:999px;background:rgba(222,160,51,.12);border:1px solid rgba(222,160,51,.2);color:var(--gold-2);font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.hdr h1{margin:18px 0 10px;font:600 72px/1 "Oswald",Impact,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.hdr h1 span{color:var(--gold-2)}
+.hdr p{margin:0;max-width:780px;font-size:18px;line-height:1.5;color:var(--muted)}
+.hdr .stats{display:flex;gap:36px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.hdr .stats .st{display:flex;flex-direction:column;gap:4px}
+.hdr .stats .st strong{font:600 40px/1 "Oswald";color:var(--gold-2);letter-spacing:-.02em}
+.hdr .stats .st span{font:800 12px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* ============ STICKY NAV ============ */
+.nav{
+  position:sticky;top:0;z-index:50;margin:0 -32px 40px;padding:14px 32px;
+  background:rgba(8,8,8,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.nav .nlbl{font:800 11px/1 "Manrope";letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-right:6px}
+.nav a{
+  padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  color:var(--muted);text-decoration:none;
+  font:700 13px/1 "Oswald";letter-spacing:.06em;text-transform:uppercase;
+  transition:all .15s ease;
+}
+.nav a:hover{background:rgba(243,191,85,.12);border-color:rgba(243,191,85,.3);color:var(--gold-2)}
+.nav a .cnt{margin-left:8px;color:var(--gold-2);font-weight:800;font-size:12px}
+
+/* ============ SECTION ============ */
+.sec{margin-top:56px;scroll-margin-top:80px}
+.sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-h .ix{font:800 13px/1 "Manrope";letter-spacing:.2em;color:var(--gold-2);padding:5px 10px;border:1px solid rgba(243,191,85,.3);border-radius:8px}
+.sec-h h2{margin:0;font:600 36px/1 "Oswald",Impact,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.sec-h .sub{margin-left:auto;color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.sec-desc{margin:0 0 24px;color:var(--muted);font-size:15px;line-height:1.55;max-width:860px}
+
+/* ============ TOKENS PANEL (palette + typo) ============ */
+.tokens-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sw{border-radius:16px;padding:14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.sw .chip{width:100%;height:48px;border-radius:10px;margin-bottom:10px}
+.sw .name{font-family:"Oswald";font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.sw .hex{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.type-card{padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);margin-bottom:12px}
+.type-card .lbl{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.type-card .demo-l{font:600 48px/.95 "Oswald";text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.type-card .demo-m{font:600 28px/1 "Oswald";text-transform:uppercase;margin:0}
+.type-card .demo-body{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.type-card .gold{color:var(--gold-2)}
+
+/* ============ SLIDE GRID ============ */
+.slide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:48px 32px}
+.tile{display:flex;flex-direction:column;gap:14px}
+.tile-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tile-meta .name{font:600 18px/1 "Oswald";text-transform:uppercase;letter-spacing:.02em}
+.tile-meta .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);padding:5px 10px;border:1px solid rgba(222,160,51,.25);border-radius:999px}
+.tile-meta .desc{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.45}
+.tile-meta .schema{display:block;margin-top:6px;color:rgba(243,191,85,.7);font:600 11px/1.4 "Manrope";letter-spacing:.08em;font-family:"SF Mono",Menlo,monospace;font-weight:500}
+
+.slide-frame{width:100%;aspect-ratio:1080/1350;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.slide-scaled{width:1080px;height:1350px;transform-origin:top left;position:absolute;top:0;left:0}
+
+/* ============ SLIDE BASE ============ */
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:"Manrope",Arial,sans-serif;isolation:isolate}
+.slide.dark{background:radial-gradient(circle at 78% 16%,rgba(222,160,51,.16),transparent 30%),linear-gradient(135deg,#050505 0%,#101010 58%,#17120b 100%);color:#fff}
+.slide.light{background:radial-gradient(circle at 18% 12%,rgba(255,255,255,.75),transparent 24%),linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);color:var(--ink)}
+.slide.cta{background:radial-gradient(circle at 24% 18%,rgba(255,255,255,.08),transparent 24%),linear-gradient(155deg,#0c0b09 0%,#1a1308 36%,#cc922a 100%);color:#fff}
+.slide.hero{background:linear-gradient(110deg,rgba(3,3,3,.96) 0%,rgba(3,3,3,.78) 38%,rgba(3,3,3,.32) 78%),linear-gradient(135deg,#2a1c0a 0%,#4a2f0b 50%,#8a5a17 100%);color:#fff}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;background:linear-gradient(180deg,rgba(255,255,255,.03) 0,rgba(255,255,255,0) 120px),linear-gradient(90deg,rgba(255,255,255,.03) 0,rgba(255,255,255,0) 120px)}
+
+.safe{position:absolute;top:34px;left:36px;right:36px;bottom:88px;display:flex;flex-direction:column;overflow:hidden;z-index:1}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+.logo,.counter{display:inline-flex;align-items:center;justify-content:center;min-height:54px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(18,18,18,.8);backdrop-filter:blur(8px)}
+.slide.light .logo,.slide.light .counter{border-color:var(--line-ink);background:rgba(255,255,255,.82)}
+.logo{padding:10px 20px;font:700 22px/1 "Oswald";letter-spacing:.08em;color:var(--gold-2)}
+.slide.light .logo{color:var(--gold-ink)}
+.counter{min-width:76px;padding:10px 16px;font:800 26px/1 "Oswald",Impact,sans-serif;letter-spacing:-.03em}
+
+.kicker{display:inline-flex;align-items:center;align-self:flex-start;min-height:42px;padding:0 18px;border-radius:999px;background:rgba(222,160,51,.12);border:1px solid rgba(222,160,51,.2);color:var(--gold-2);font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.slide.light .kicker{background:rgba(222,160,51,.16);border-color:rgba(222,160,51,.18);color:var(--gold-ink)}
+
+.copy{display:flex;flex-direction:column;gap:18px;max-width:820px}
+.copy.narrow{max-width:690px}
+.titleXL,.titleL,.titleM,.titleCTA{margin:0;font-family:"Oswald",Impact,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:-.03em}
+.titleXL{font-size:116px}
+.titleL{font-size:88px}
+.titleM{font-size:56px;line-height:1}
+.titleCTA{font-size:104px;max-width:940px}
+.gold{color:var(--gold-2)}
+.slide.light .gold{color:var(--gold-ink)}
+.lead{margin:0;max-width:700px;font-size:26px;line-height:1.42;color:rgba(244,239,231,.86)}
+.body{margin:0;max-width:700px;font-size:24px;line-height:1.46;color:rgba(244,239,231,.82)}
+.slide.light .lead,.slide.light .body{color:var(--muted-ink)}
+.bottom{margin-top:auto;display:flex;flex-direction:column;gap:18px}
+.grid2{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* v1 cards */
+.card,.stat,.trap,.ctaPanel,.step{position:relative;min-width:0;padding:24px 24px 26px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.05);backdrop-filter:blur(10px)}
+.slide.light .card,.slide.light .stat,.slide.light .trap,.slide.light .step{border-color:var(--line-ink);background:rgba(255,255,255,.7)}
+.card::after,.stat::after,.trap::after,.ctaPanel::after,.step::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold-2) 0%,rgba(243,191,85,0) 78%)}
+.idx{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;margin-bottom:18px;border-radius:16px;background:rgba(222,160,51,.16);color:var(--gold-2);font:500 28px/1 "Oswald",Impact,sans-serif}
+.slide.light .idx{background:rgba(222,160,51,.18);color:var(--gold-ink)}
+.card strong,.stat strong,.trap strong,.step strong{display:block;margin-bottom:10px;font:600 30px/1 "Oswald",Impact,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.trap strong{font-size:28px}
+.card span,.stat span,.trap span,.step span{display:block;font-size:21px;line-height:1.42;color:rgba(255,255,255,.76)}
+.slide.light .card span,.slide.light .stat span,.slide.light .trap span,.slide.light .step span{color:var(--muted-ink)}
+.num{display:block;margin-bottom:12px;font:600 84px/.92 "Oswald",Impact,sans-serif;letter-spacing:-.04em;color:var(--gold-2)}
+.slide.light .num{color:var(--gold-ink)}
+.note,.bullet{padding:18px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);font-size:22px;line-height:1.44;color:rgba(244,239,231,.82)}
+.slide.light .note,.slide.light .bullet{border-color:var(--line-ink);background:rgba(255,255,255,.58);color:var(--muted-ink)}
+.ctaPanel{padding:28px 28px 30px;background:rgba(15,15,15,.22);border-color:rgba(255,255,255,.16)}
+.ctaWord{margin-bottom:12px;font:600 74px/.95 "Oswald",Impact,sans-serif;letter-spacing:-.04em;text-transform:uppercase;color:#fff}
+.ctaPanel p{margin:0;font-size:25px;line-height:1.42;color:rgba(255,255,255,.88)}
+
+/* v1 compare preset */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col{padding:22px;border-radius:22px;border:1px solid;min-height:420px;display:flex;flex-direction:column;gap:14px}
+.col.bad{border-color:rgba(255,123,87,.35);background:rgba(255,123,87,.08);color:#ffcab9}
+.col.good{border-color:rgba(100,199,136,.35);background:rgba(100,199,136,.08);color:#c6efd4}
+.col .tag{align-self:flex-start;padding:6px 14px;border-radius:999px;font:800 12px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase}
+.col.bad .tag{background:rgba(255,123,87,.2);color:#ff7b57}
+.col.good .tag{background:rgba(100,199,136,.2);color:#64c788}
+.col strong{font:600 30px/1.05 "Oswald";letter-spacing:-.02em;text-transform:uppercase;color:#fff}
+.col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.col li{font-size:20px;line-height:1.4;padding-left:26px;position:relative}
+.col.bad li::before{content:"×";position:absolute;left:0;top:-2px;font-size:24px;color:#ff7b57;font-weight:700}
+.col.good li::before{content:"✓";position:absolute;left:0;top:0;font-size:18px;color:#64c788;font-weight:700}
+
+/* v1 quote */
+.quoteWrap{margin:auto 0;display:flex;flex-direction:column;gap:24px;max-width:880px}
+.quoteMark{font:700 180px/.7 "Oswald";color:var(--gold-2);opacity:.55;margin-bottom:-40px}
+.quoteText{margin:0;font:600 70px/1.04 "Oswald";text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.quoteText .gold{color:var(--gold-2)}
+.quoteBy{margin:0;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,2,2,.92) 0%,rgba(2,2,2,.5) 55%,rgba(2,2,2,.1) 100%),radial-gradient(circle at 78% 18%,rgba(222,160,51,.22),transparent 44%);z-index:0}
+
+/* PROGRESS + ARROW */
+.progress{position:absolute;left:36px;right:36px;bottom:26px;display:flex;align-items:center;gap:16px;z-index:2}
+.bar{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.slide.light .bar{background:rgba(17,17,17,.1)}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold) 0%,var(--gold-2) 100%)}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.56)}
+.slide.light .label{color:rgba(17,17,17,.46)}
+.arrow{position:absolute;top:50%;right:14px;width:56px;height:120px;margin-top:-60px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 100%);z-index:2}
+.arrow svg{width:22px;height:22px;stroke:rgba(255,255,255,.42);stroke-width:1.8;fill:none}
+
+/* ============ PHOTO ZONE (placeholder) ============ */
+.photo{position:relative;border-radius:24px;overflow:hidden;background:repeating-linear-gradient(135deg,rgba(222,160,51,.08) 0 14px,rgba(222,160,51,.02) 14px 28px),linear-gradient(135deg,rgba(222,160,51,.16) 0%,rgba(222,160,51,.04) 100%);border:2px dashed rgba(222,160,51,.45);display:flex;align-items:center;justify-content:center}
+.photo .ph-label{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:"Oswald",Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,191,85,.78);text-align:center;padding:6px}
+.photo .ph-label .ico{font-size:38px;line-height:1}
+.photo .ph-label .lbl{font-size:15px;font-weight:600}
+.photo .ph-label .dim{font-size:11px;color:rgba(243,191,85,.5);font-weight:500;letter-spacing:.18em}
+.slide.light .photo{background:repeating-linear-gradient(135deg,rgba(158,104,23,.08) 0 14px,rgba(158,104,23,.02) 14px 28px),linear-gradient(135deg,rgba(158,104,23,.14) 0%,rgba(158,104,23,.03) 100%);border-color:rgba(158,104,23,.4)}
+.slide.light .photo .ph-label{color:rgba(158,104,23,.7)}
+.slide.light .photo .ph-label .dim{color:rgba(158,104,23,.5)}
+
+/* ============ 08. SPLIT-PHOTO COVER ============ */
+.split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:1}
+.split .photo{border-radius:0;border:0;background-image:none;background:#1a120a}
+.split .photo .ph-label{color:rgba(243,191,85,.55)}
+.split .photo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(222,160,51,.1) 0 14px,rgba(222,160,51,.02) 14px 28px),linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.4) 100%);pointer-events:none}
+.split .pane-r{position:relative;padding:34px 36px 88px;display:flex;flex-direction:column;background:radial-gradient(circle at 78% 16%,rgba(222,160,51,.16),transparent 30%),linear-gradient(135deg,#050505 0%,#101010 58%,#17120b 100%)}
+.split .pane-r .topline{margin-bottom:30px;align-items:center}
+
+/* ============ 09. FULL-BLEED HERO ============ */
+.bleed{position:absolute;inset:0;z-index:0}
+.bleed .photo{position:absolute;inset:0;border-radius:0;border:0}
+.bleed .vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.85) 100%);z-index:1}
+.glass-card{position:absolute;left:36px;right:36px;bottom:80px;z-index:2;padding:32px 34px 36px;border-radius:28px;background:rgba(10,10,10,.62);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:16px}
+.glass-card .titleL{font-size:74px}
+.glass-card .lead{font-size:22px;color:rgba(244,239,231,.88)}
+.bleed-top{position:absolute;top:34px;left:36px;right:36px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px}
+
+/* ============ 10. CHART-SHOWCASE ============ */
+.chart-zone{flex:1;min-height:560px;margin-top:6px}
+.chart-zone .photo{height:100%;width:100%}
+.insight-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.insight-strip .ist{position:relative;padding:18px 20px 22px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.insight-strip .ist::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold-2) 0%,rgba(243,191,85,0) 78%)}
+.insight-strip .ist .lab{font:800 11px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
+.insight-strip .ist strong{font:600 24px/1.05 "Oswald";text-transform:uppercase;letter-spacing:-.02em}
+.insight-strip .ist span{font-size:18px;line-height:1.4;color:rgba(244,239,231,.78)}
+
+/* ============ 11. TUTORIAL ============ */
+.tut{display:grid;grid-template-rows:repeat(3,1fr);gap:18px;flex:1;min-height:0;margin-top:14px}
+.trow{display:grid;grid-template-columns:90px 360px 1fr;gap:22px;align-items:stretch;padding:18px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.slide.light .trow{background:rgba(255,255,255,.6);border-color:var(--line-ink)}
+.trow .num{display:flex;align-items:center;justify-content:center;border-radius:18px;background:rgba(222,160,51,.16);color:var(--gold-2);font:600 60px/1 "Oswald",Impact,sans-serif;letter-spacing:-.04em;margin:0}
+.slide.light .trow .num{background:rgba(222,160,51,.18);color:var(--gold-ink)}
+.trow .photo{height:100%;border-radius:16px}
+.trow .txt{display:flex;flex-direction:column;justify-content:center;gap:8px;padding-right:8px}
+.trow .txt strong{font:600 28px/1.05 "Oswald";text-transform:uppercase;letter-spacing:-.02em}
+.trow .txt span{font-size:19px;line-height:1.4;color:rgba(244,239,231,.78)}
+.slide.light .trow .txt span{color:var(--muted-ink)}
+
+/* ============ 12. TOOL ROUNDUP 2x2 ============ */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0;margin-top:14px}
+.tool{position:relative;display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;padding:24px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.tool::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold-2) 0%,rgba(243,191,85,0) 78%)}
+.tool .photo{width:140px;height:140px;border-radius:22px}
+.tool .meta{display:flex;flex-direction:column;gap:6px}
+.tool .meta .nm{font:600 30px/1 "Oswald",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.tool .meta .ds{font-size:18px;line-height:1.4;color:rgba(244,239,231,.78)}
+.tool .meta .pill{align-self:flex-start;margin-top:6px;padding:5px 12px;border-radius:999px;background:rgba(222,160,51,.14);color:var(--gold-2);font:800 11px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase}
+
+/* ============ 13. NEWS-REACTION ============ */
+.headline-card{position:relative;padding:28px 30px;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#1a1308 0%,#0c0b09 100%);border:1px solid rgba(222,160,51,.25);margin-top:8px}
+.headline-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold-2) 0%,var(--gold) 100%)}
+.headline-card .src{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font:800 13px/1 "Manrope";letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.headline-card .src .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 10px var(--gold-2)}
+.headline-card .hl{margin:0;font:600 52px/1.05 "Oswald",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.divider{display:flex;align-items:center;gap:14px;margin:18px 0 14px}
+.divider .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(243,191,85,.6) 0%,rgba(243,191,85,0) 100%)}
+.divider .lab{padding:6px 14px;border-radius:999px;background:rgba(222,160,51,.16);color:var(--gold-2);font:800 13px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase}
+.take{font-size:24px;line-height:1.42;color:rgba(244,239,231,.92);margin:0}
+.take strong{color:var(--gold-2);font-weight:700}
+
+/* ============ 14. CONCEPT MAP ============ */
+.cmap{position:relative;flex:1;min-height:760px;margin-top:18px}
+.cmap .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:24px 36px;border-radius:999px;background:linear-gradient(135deg,#1a1308 0%,#cc922a 100%);color:#fff;font:600 50px/1 "Oswald",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;border:2px solid rgba(243,191,85,.45);box-shadow:0 0 60px rgba(222,160,51,.35);white-space:nowrap}
+.cmap .node{position:absolute;width:300px;padding:18px 20px 22px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px}
+.cmap .node strong{font:600 24px/1.05 "Oswald",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:var(--gold-2)}
+.cmap .node span{font-size:17px;line-height:1.4;color:rgba(244,239,231,.82)}
+.cmap .node.tl{top:0;left:0}
+.cmap .node.tr{top:0;right:0}
+.cmap .node.bl{bottom:0;left:0}
+.cmap .node.br{bottom:0;right:0}
+.cmap svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cmap svg.lines path{stroke:rgba(243,191,85,.4);stroke-width:1.6;stroke-dasharray:6 6;fill:none}
+
+/* ============ 15. X / TWITTER QUOTE ============ */
+.x-card{position:relative;padding:34px 36px 30px;border-radius:28px;background:linear-gradient(180deg,#16191c 0%,#0c0e10 100%);border:1px solid rgba(255,255,255,.08);margin-top:8px;display:flex;flex-direction:column;gap:22px}
+.x-head{display:flex;align-items:center;gap:18px}
+.x-avatar{width:88px;height:88px;border-radius:50%;flex-shrink:0;border:2px solid rgba(243,191,85,.4);overflow:hidden}
+.x-avatar.photo{background:repeating-linear-gradient(135deg,rgba(222,160,51,.16) 0 8px,rgba(222,160,51,.04) 8px 16px),linear-gradient(135deg,rgba(222,160,51,.2) 0%,rgba(222,160,51,.05) 100%)}
+.x-avatar .ph-label .ico{font-size:24px}
+.x-avatar .ph-label .lbl{font-size:9px;letter-spacing:.1em}
+.x-name{display:flex;flex-direction:column;gap:4px}
+.x-name .nm{display:flex;align-items:center;gap:8px;font:700 28px/1 "Manrope";color:#fff}
+.x-name .nm svg{width:24px;height:24px;fill:#1d9bf0}
+.x-name .un{font-size:20px;color:rgba(255,255,255,.55);font-weight:500}
+.x-logo{margin-left:auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.x-logo svg{width:42px;height:42px;fill:#fff}
+.x-body{margin:0;font:500 38px/1.32 "Manrope";color:#fff;letter-spacing:-.005em}
+.x-body .gold{color:var(--gold-2);font-weight:700}
+.x-meta{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:18px;color:rgba(255,255,255,.55);font-weight:500;flex-wrap:wrap}
+.x-meta .dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4)}
+.x-meta strong{color:#fff;font-weight:700}
+
+/* ============ 16. TELEGRAM REPOST ============ */
+.tg-card{position:relative;padding:30px 32px 28px;border-radius:28px;background:linear-gradient(180deg,#1a1d22 0%,#0e1115 100%);border:1px solid rgba(255,255,255,.08);margin-top:8px;display:flex;flex-direction:column;gap:18px}
+.tg-head{display:flex;align-items:center;gap:16px}
+.tg-avatar{width:84px;height:84px;border-radius:50%;flex-shrink:0;border:2px solid rgba(243,191,85,.4);overflow:hidden}
+.tg-avatar.photo{background:repeating-linear-gradient(135deg,rgba(222,160,51,.16) 0 8px,rgba(222,160,51,.04) 8px 16px),linear-gradient(135deg,rgba(222,160,51,.22) 0%,rgba(222,160,51,.06) 100%)}
+.tg-avatar .ph-label .ico{font-size:24px}
+.tg-avatar .ph-label .lbl{font-size:9px;letter-spacing:.1em}
+.tg-name{display:flex;flex-direction:column;gap:4px;flex:1}
+.tg-name .nm{display:flex;align-items:center;gap:10px;font:700 26px/1 "Manrope";color:#fff}
+.tg-name .nm svg{width:22px;height:22px;fill:var(--gold-2)}
+.tg-name .un{font-size:18px;color:rgba(255,255,255,.55)}
+.tg-time{margin-left:auto;font-size:18px;color:rgba(255,255,255,.5);font-weight:500}
+.tg-text{margin:0;font:500 28px/1.42 "Manrope";color:#fff}
+.tg-text strong{color:var(--gold-2);font-weight:700}
+.tg-react{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.tg-react .pill{padding:8px 16px;border-radius:999px;background:rgba(243,191,85,.12);color:var(--gold-2);font:700 18px/1 "Manrope";display:inline-flex;align-items:center;gap:8px}
+.tg-react .views{margin-left:auto;font-size:16px;color:rgba(255,255,255,.55);display:inline-flex;align-items:center;gap:6px}
+
+/* ============ 17. BEFORE / AFTER ============ */
+.ba-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;flex:1;min-height:0;margin-top:14px}
+.ba-cell{position:relative;display:flex;flex-direction:column;gap:14px}
+.ba-cell .photo{aspect-ratio:1;border-radius:24px;width:100%}
+.ba-cell .lbl{position:absolute;top:18px;left:18px;z-index:2;padding:8px 16px;border-radius:999px;font:800 14px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase}
+.ba-cell.before .lbl{background:rgba(255,123,87,.92);color:#fff}
+.ba-cell.after .lbl{background:rgba(100,199,136,.92);color:#fff}
+.ba-cell .cap{padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:18px;line-height:1.4;color:rgba(255,255,255,.86)}
+.ba-cell .cap strong{display:block;font:600 22px/1.05 "Oswald";text-transform:uppercase;letter-spacing:-.02em;color:#fff;margin-bottom:6px}
+.ba-arrow{display:flex;align-items:center;justify-content:center;width:60px;font:800 60px/1 "Oswald";color:var(--gold-2)}
+.ba-summary{margin-top:18px;padding:18px 22px;border-radius:22px;border:1px solid rgba(243,191,85,.25);background:rgba(243,191,85,.06);font-size:22px;line-height:1.42;color:rgba(244,239,231,.92)}
+.ba-summary strong{color:var(--gold-2)}
+
+/* ============ 18. KPI HERO ============ */
+.kpi-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.kpi-lbl{padding:10px 22px;border-radius:999px;background:rgba(222,160,51,.12);border:1px solid rgba(222,160,51,.2);color:var(--gold-2);font:800 16px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase}
+.kpi-num{margin:0;font:700 320px/.85 "Oswald",Impact,sans-serif;letter-spacing:-.06em;background:linear-gradient(180deg,#fff 0%,var(--gold-2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kpi-ctx{margin:0;max-width:840px;font-size:30px;line-height:1.4;color:rgba(244,239,231,.9);text-align:center}
+.kpi-ctx .gold{color:var(--gold-2)}
+.kpi-sub{display:flex;gap:60px;margin-top:14px}
+.kpi-sub .item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kpi-sub .item strong{font:600 52px/1 "Oswald";color:var(--gold-2);letter-spacing:-.02em}
+.kpi-sub .item span{font:800 12px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* ============ 19. TESTIMONIAL ============ */
+.test-grid{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:start;flex:1;min-height:0;margin-top:14px}
+.test-grid .photo{aspect-ratio:1;border-radius:32px;width:100%}
+.test-body{display:flex;flex-direction:column;gap:18px;height:100%;justify-content:center}
+.test-mark{font:700 140px/.65 "Oswald";color:var(--gold-2);opacity:.55;margin:0 0 -36px}
+.test-quote{margin:0;font:500 38px/1.32 "Manrope";color:#fff;letter-spacing:-.005em}
+.test-quote strong{color:var(--gold-2);font-weight:700}
+.test-by{display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.test-by .nm{font:600 26px/1 "Oswald";text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.test-by .role{font-size:18px;color:rgba(255,255,255,.65)}
+
+/* ============ 20. TIMELINE ============ */
+.tl-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px;margin-top:18px;padding:0 8px}
+.tl-line{position:relative;height:4px;border-radius:999px;background:rgba(255,255,255,.12)}
+.tl-line .fill{position:absolute;left:0;top:0;bottom:0;width:65%;border-radius:999px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold-2) 100%)}
+.tl-marks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tl-mark{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.tl-mark::before{content:"";position:absolute;top:-43px;left:50%;transform:translate(-50%,0);width:18px;height:18px;border-radius:50%;background:var(--gold-2);border:4px solid #050505;box-shadow:0 0 0 2px var(--gold-2)}
+.tl-mark.future::before{background:rgba(255,255,255,.15);box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+.tl-mark .date{font:700 18px/1 "Oswald";letter-spacing:.06em;color:var(--gold-2)}
+.tl-mark.future .date{color:rgba(255,255,255,.5)}
+.tl-mark .ev{font:600 19px/1.15 "Oswald";text-transform:uppercase;letter-spacing:-.01em;color:#fff;max-width:170px}
+.tl-mark .ds{font-size:15px;line-height:1.35;color:rgba(244,239,231,.7);max-width:180px}
+
+/* ============ 21. VS · COMPARISON ============ */
+.vs-grid{display:grid;grid-template-columns:1fr 110px 1fr;gap:14px;align-items:stretch;flex:1;min-height:0;margin-top:14px}
+.vs-cell{position:relative;padding:24px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.vs-cell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold-2),rgba(243,191,85,0) 78%)}
+.vs-cell .photo{width:140px;height:140px;border-radius:22px;align-self:center;flex-shrink:0}
+.vs-cell .nm{text-align:center;font:600 36px/1 "Oswald";text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.vs-cell ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.vs-cell li{font-size:19px;line-height:1.4;color:rgba(244,239,231,.88);padding-left:28px;position:relative}
+.vs-cell li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:4px;background:var(--gold-2);opacity:.85}
+.vs-mid{display:flex;align-items:center;justify-content:center}
+.vs-pill{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1308 0%,#cc922a 100%);color:#fff;font:700 30px/1 "Oswald";letter-spacing:.04em;border:2px solid rgba(243,191,85,.45);box-shadow:0 0 40px rgba(222,160,51,.3)}
+
+/* ============ 22. MANIFEST · THESES ============ */
+.man-list{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;margin-top:18px}
+.man-item{display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:center}
+.man-item .nx{font:600 100px/.85 "Oswald",Impact,sans-serif;letter-spacing:-.05em;color:var(--gold-2);text-align:right;font-variant-numeric:tabular-nums}
+.man-item .tx{font:600 42px/1.1 "Oswald";text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.man-item .tx .gold{color:var(--gold-2)}
+.man-foot{margin-top:14px;padding:12px 18px;border-radius:14px;background:rgba(243,191,85,.08);border:1px solid rgba(243,191,85,.2);color:var(--gold-2);font:800 13px/1 "Manrope";letter-spacing:.18em;text-transform:uppercase;align-self:flex-start}
+
+.legend-box{margin-top:48px;padding:26px 30px;border-radius:22px;background:rgba(222,160,51,.06);border:1px dashed rgba(222,160,51,.3);color:var(--muted);font-size:15px;line-height:1.6}
+.legend-box strong{color:var(--gold-2);font-weight:700;letter-spacing:.04em}
+.legend-box code{color:var(--gold-2);background:rgba(222,160,51,.08);padding:2px 8px;border-radius:6px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- =================== HEADER =================== -->
+<header class="hdr">
+  <span class="eyebrow">Carousel system · catalog · v1+v2+v3</span>
+  <h1>PRIBYTOK · <span>22 пресета</span></h1>
+  <p>Полная библиотека макетов под Instagram-карусели в едином бренде. Каждый пресет — это <strong style="color:var(--gold-2)">отдельный «контракт данных»</strong>: фиксированный набор полей, который потом легко описать JSON-схемой и подключить к телеграм-агенту. Все слайды — реальные 1080×1350 (Instagram 4:5).</p>
+  <div class="stats">
+    <div class="st"><strong>22</strong><span>пресета</span></div>
+    <div class="st"><strong>8</strong><span>групп</span></div>
+    <div class="st"><strong>2</strong><span>шрифта</span></div>
+    <div class="st"><strong>6</strong><span>токенов цвета</span></div>
+    <div class="st"><strong>1080×1350</strong><span>формат IG 4:5</span></div>
+  </div>
+</header>
+
+<!-- =================== STICKY NAV =================== -->
+<nav class="nav">
+  <span class="nlbl">Группы</span>
+  <a href="#tokens">Токены</a>
+  <a href="#A">A · Обложки <span class="cnt">3</span></a>
+  <a href="#B">B · Числа <span class="cnt">2</span></a>
+  <a href="#C">C · Списки <span class="cnt">4</span></a>
+  <a href="#D">D · Сравнения <span class="cnt">3</span></a>
+  <a href="#E">E · Цитаты <span class="cnt">4</span></a>
+  <a href="#F">F · Образование <span class="cnt">4</span></a>
+  <a href="#G">G · Новости <span class="cnt">1</span></a>
+  <a href="#H">H · CTA <span class="cnt">1</span></a>
+</nav>
+
+<!-- =================== TOKENS =================== -->
+<section class="sec" id="tokens">
+  <div class="sec-h"><span class="ix">00</span><h2>Токены</h2><span class="sub">Палитра + типографика</span></div>
+  <p class="sec-desc">Эти 6 цветов и 2 шрифта — основа всего. Они не меняются от пресета к пресету, поэтому каждая новая карусель сразу читается как PRIBYTOK без подсказок.</p>
+  <div class="tokens-grid">
+    <div>
+      <div class="palette">
+        <div class="sw"><div class="chip" style="background:#dea033"></div><div class="name">gold</div><div class="hex">#dea033</div></div>
+        <div class="sw"><div class="chip" style="background:#f3bf55"></div><div class="name">gold-2</div><div class="hex">#f3bf55</div></div>
+        <div class="sw"><div class="chip" style="background:#0a0a0a;border:1px solid #222"></div><div class="name">ink</div><div class="hex">#0a0a0a</div></div>
+        <div class="sw"><div class="chip" style="background:#f4efe6"></div><div class="name">cream</div><div class="hex">#f4efe6</div></div>
+        <div class="sw"><div class="chip" style="background:#ff7b57"></div><div class="name">danger</div><div class="hex">#ff7b57</div></div>
+        <div class="sw"><div class="chip" style="background:#64c788"></div><div class="name">success</div><div class="hex">#64c788</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="type-card"><span class="lbl">Display · Oswald 600</span><p class="demo-l">Заголовок <span class="gold">PRIBYTOK</span></p></div>
+      <div class="type-card"><span class="lbl">Subhead · Oswald 600 · 28</span><p class="demo-m">Подзаголовок в карточке</p></div>
+      <div class="type-card"><span class="lbl">Body · Manrope 400 · 18–22</span><p class="demo-body">Основной текст в карточках. Manrope даёт хорошую читаемость на мобиле и контраст с жирным Oswald.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== A. ОБЛОЖКИ =================== -->
+<section class="sec" id="A">
+  <div class="sec-h"><span class="ix">A</span><h2>Обложки</h2><span class="sub">3 пресета · первый слайд карусели</span></div>
+  <p class="sec-desc">Первый слайд — самый важный, он решает, листает ли человек дальше. Три варианта: чисто типографическая (01), с портретом сбоку (08), с фоновым фото на весь слайд (09).</p>
+  <div class="slide-grid">
+
+    <!-- 01 hero-photo -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">01 · Cover hero-photo</div><span class="desc">Фон-фото с тёмным градиентом + крупный заголовок</span><span class="schema">{kicker, title, lead}</span></div><span class="tag">01</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide hero">
+          <div class="hero-shade"></div>
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">1/7</div></div>
+            <div class="copy narrow">
+              <div class="kicker">Проп-трейдинг</div>
+              <h2 class="titleXL">Тебе не дают <span class="gold">капитал</span>.<br>Тебе продают <span class="gold">иллюзию</span>.</h2>
+              <p class="lead">Реклама обещает $100 000 за символический взнос. На деле ты покупаешь тест, где математика не на твоей стороне.</p>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:14%"></span></div><div class="label">1 / 7</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 08 split-photo -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">08 · Split-photo cover</div><span class="desc">Слева вертикальное фото, справа заголовок</span><span class="schema">{photo, kicker, title, lead}</span></div><span class="tag">08</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="split">
+            <div class="photo"><div class="ph-label"><div class="ico">📷</div><div class="lbl">Фото · портрет</div><div class="dim">540 × 1350</div></div></div>
+            <div class="pane-r">
+              <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">1/8</div></div>
+              <div class="copy" style="margin-top:18px">
+                <div class="kicker">Интервью · трейдер</div>
+                <h2 class="titleL">Как я вышел из найма за <span class="gold">8 месяцев</span></h2>
+                <p class="lead">Без удачных сделок, без «гуру» и без курсов за $5 000. Только статистика, чек-лист и холодный расчёт.</p>
+              </div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:14%"></span></div><div class="label">1 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 09 full-bleed -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">09 · Full-bleed hero</div><span class="desc">Фото на весь слайд + glass-карточка снизу</span><span class="schema">{photo, kicker, title, lead}</span></div><span class="tag">09</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="bleed">
+            <div class="photo"><div class="ph-label"><div class="ico">🌆</div><div class="lbl">Фон / атмосферное фото</div><div class="dim">1080 × 1350</div></div></div>
+            <div class="vignette"></div>
+          </div>
+          <div class="bleed-top"><div class="logo">PRIBYTOK</div><div class="counter">2/8</div></div>
+          <div class="glass-card">
+            <div class="kicker">AI · апрель 2026</div>
+            <h2 class="titleL">Claude Opus 4.7 ломает <span class="gold">бенчмарки</span></h2>
+            <p class="lead">Что в нём нового, кому это важно прямо сейчас и почему GPT-5 уже играет в догонялки.</p>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:28%"></span></div><div class="label">2 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== B. ДАННЫЕ И ЧИСЛА =================== -->
+<section class="sec" id="B">
+  <div class="sec-h"><span class="ix">B</span><h2>Данные и числа</h2><span class="sub">2 пресета · цифры как доказательство</span></div>
+  <p class="sec-desc">Цифры в финансах — главный аргумент. 02 даёт три параллельных KPI с подписями (контрастные сравнения), 18 — одно огромное число для эффекта «вау».</p>
+  <div class="slide-grid">
+
+    <!-- 02 stat-grid -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">02 · Stat-grid · 3 числа</div><span class="desc">Три крупные цифры с подписями</span><span class="schema">{kicker, title, body, stats[3]: {num, name, desc}, note}</span></div><span class="tag">02</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide light">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">2/7</div></div>
+            <div class="copy">
+              <div class="kicker">Иллюзия капитала</div>
+              <h2 class="titleL">$100 000 на экране — это не твой <span class="gold">реальный риск</span></h2>
+              <p class="body">Твой рабочий капитал в пропе — только разрешённый лимит потерь. Всё, что выше, тебе не принадлежит.</p>
+            </div>
+            <div class="bottom">
+              <div class="grid3">
+                <div class="stat"><span class="num">$100K</span><strong>Баланс</strong><span>Цифра для маркетинга, она не даёт свободы для маневра.</span></div>
+                <div class="stat"><span class="num">10%</span><strong>Лимит просадки</strong><span>Вот твоя настоящая зона риска — не полный счёт.</span></div>
+                <div class="stat"><span class="num">$10K</span><strong>Маневр</strong><span>Ровно этими деньгами ты и торгуешь по факту.</span></div>
+              </div>
+              <div class="note">Запомни: в пропе ты управляешь не шапкой кабинета, а разрешённым лимитом потерь до дисквалификации.</div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:28%"></span></div><div class="label">2 / 7</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 18 KPI hero -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">18 · Big KPI hero</div><span class="desc">Одно огромное число с контекстом и саб-метриками</span><span class="schema">{label, big_number, context, sub_metrics[3]: {value, label}}</span></div><span class="tag">18</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">4/8</div></div>
+            <div class="kpi-wrap">
+              <div class="kpi-lbl">Доходность за квартал · Q1 2026</div>
+              <div class="kpi-num">+217%</div>
+              <p class="kpi-ctx">Без плеч, без альтов и без «инсайдов». Только <span class="gold">BTC, ETH и кэш</span> по системе ребалансировки 60/30/10.</p>
+              <div class="kpi-sub">
+                <div class="item"><strong>23</strong><span>сделок</span></div>
+                <div class="item"><strong>61%</strong><span>winrate</span></div>
+                <div class="item"><strong>1:2.4</strong><span>R/R</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:50%"></span></div><div class="label">4 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== C. СПИСКИ И ПОДБОРКИ =================== -->
+<section class="sec" id="C">
+  <div class="sec-h"><span class="ix">C</span><h2>Списки и подборки</h2><span class="sub">4 пресета · перечисления и роадмапы</span></div>
+  <p class="sec-desc">Главный «рабочий» формат. 03 — короткие пункты-ловушки, 05 — последовательность шагов, 12 — подборка инструментов с лого, 22 — манифест-тезисы крупными буквами.</p>
+  <div class="slide-grid">
+
+    <!-- 03 checklist -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">03 · Checklist 2×2</div><span class="desc">4 карточки-пункта с номерами</span><span class="schema">{kicker, title, body, items[4]: {idx, name, desc}}</span></div><span class="tag">03</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">3/7</div></div>
+            <div class="copy">
+              <div class="kicker">Ловушки для стрижки</div>
+              <h2 class="titleL">Правила сделаны так, чтобы ты <span class="gold">ошибся быстрее</span></h2>
+              <p class="body">В модель зашиты препятствия. Они режут прибыль и ломают привычный ритм торговли.</p>
+            </div>
+            <div class="bottom"><div class="grid4">
+              <div class="trap"><div class="idx">01</div><strong>Спреды и комиссии</strong><span>Часть прибыли уходит до того, как ты показал результат.</span></div>
+              <div class="trap"><div class="idx">02</div><strong>Консистенси</strong><span>Слишком неравномерный профит — результат не засчитан.</span></div>
+              <div class="trap"><div class="idx">03</div><strong>Новости и выходные</strong><span>Запреты режут часть рабочих сценариев стратегии.</span></div>
+              <div class="trap"><div class="idx">04</div><strong>Формальные мелочи</strong><span>Слишком быстрое закрытие — счёт аннулируют без разговора.</span></div>
+            </div></div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:42%"></span></div><div class="label">3 / 7</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 05 steps -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">05 · Steps · маршрут</div><span class="desc">Нумерованные шаги для дорожных карт</span><span class="schema">{kicker, title, body, steps[3]: {idx, name, desc}}</span></div><span class="tag">05</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide light">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">5/7</div></div>
+            <div class="copy">
+              <div class="kicker">Маршрут входа</div>
+              <h2 class="titleL">Как войти в проп <span class="gold">по-взрослому</span></h2>
+              <p class="body">Три шага, которые отделяют биоробота-по-чек-листу от игрока казино.</p>
+            </div>
+            <div class="bottom"><div class="grid3">
+              <div class="step"><div class="idx">1</div><strong>Собери статистику</strong><span>Тестер минимум 200 сделок по одной модели. Без статистики входить в проп — дарить взнос.</span></div>
+              <div class="step"><div class="idx">2</div><strong>Запиши чек-лист</strong><span>Условия входа, стопа, тейка. Нет чек-листа — нет системы.</span></div>
+              <div class="step"><div class="idx">3</div><strong>Иди в проп как на работу</strong><span>Не ради прибыли, а ради дисциплины. Прибыль — следствие.</span></div>
+            </div></div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:71%"></span></div><div class="label">5 / 7</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 12 tool roundup -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">12 · Tool roundup 2×2</div><span class="desc">4 карточки с зонами под лого</span><span class="schema">{kicker, title, tools[4]: {logo, pill, name, desc}}</span></div><span class="tag">12</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">5/8</div></div>
+            <div class="copy">
+              <div class="kicker">AI для трейдера · 2026</div>
+              <h2 class="titleM">4 инструмента, которые я <span class="gold">реально</span> использую</h2>
+            </div>
+            <div class="tools">
+              <div class="tool"><div class="photo"><div class="ph-label"><div class="ico">🅰️</div><div class="lbl">Лого 1</div></div></div><div class="meta"><span class="pill">Анализ</span><div class="nm">Claude</div><div class="ds">Скрипты, бэктесты, разбор сделок в одном чате.</div></div></div>
+              <div class="tool"><div class="photo"><div class="ph-label"><div class="ico">📊</div><div class="lbl">Лого 2</div></div></div><div class="meta"><span class="pill">Чарты</span><div class="nm">TradingView</div><div class="ds">Ставлю алерты по уровням, торгую по плану, не по эмоциям.</div></div></div>
+              <div class="tool"><div class="photo"><div class="ph-label"><div class="ico">📓</div><div class="lbl">Лого 3</div></div></div><div class="meta"><span class="pill">Журнал</span><div class="nm">Edgewonk</div><div class="ds">Без журнала статистики нет, без статистики системы нет.</div></div></div>
+              <div class="tool"><div class="photo"><div class="ph-label"><div class="ico">🗞</div><div class="lbl">Лого 4</div></div></div><div class="meta"><span class="pill">Поток</span><div class="nm">The Block</div><div class="ds">Один источник новостей вместо 30 каналов в Telegram.</div></div></div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:71%"></span></div><div class="label">5 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 22 manifest -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">22 · Manifest · тезисы</div><span class="desc">4 нумерованных тезиса крупными буквами</span><span class="schema">{kicker, theses[4]: {idx, text}, footer}</span></div><span class="tag">22</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">8/8</div></div>
+            <div class="copy"><div class="kicker">Манифест трейдера 2026</div></div>
+            <div class="man-list">
+              <div class="man-item"><div class="nx">01</div><div class="tx">Без <span class="gold">статистики</span> ты не торгуешь — ты гадаешь</div></div>
+              <div class="man-item"><div class="nx">02</div><div class="tx">Если стоп <span class="gold">«на глаз»</span> — у тебя нет системы</div></div>
+              <div class="man-item"><div class="nx">03</div><div class="tx">Журнал сделок важнее <span class="gold">любой</span> новой стратегии</div></div>
+              <div class="man-item"><div class="nx">04</div><div class="tx">Прибыль — <span class="gold">следствие</span>. Дисциплина — причина</div></div>
+              <div class="man-foot">PRIBYTOK · правила игры</div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:100%"></span></div><div class="label">8 / 8</div></div>
+        </article>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== D. СРАВНЕНИЯ =================== -->
+<section class="sec" id="D">
+  <div class="sec-h"><span class="ix">D</span><h2>Сравнения</h2><span class="sub">3 пресета · противопоставления</span></div>
+  <p class="sec-desc">Контраст продаёт. 04 — текстовое противопоставление двух подходов (любитель vs системный), 17 — фотографическое до/после, 21 — продуктовое A vs B с лого и чек-листами.</p>
+  <div class="slide-grid">
+
+    <!-- 04 compare -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">04 · Compare bad/good</div><span class="desc">Две колонки: ошибка vs правильный подход</span><span class="schema">{kicker, title, bad: {tag, name, items[]}, good: {tag, name, items[]}}</span></div><span class="tag">04</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">4/7</div></div>
+            <div class="copy"><div class="kicker">Две модели</div><h2 class="titleL">Любитель против <span class="gold">системного</span> трейдера</h2></div>
+            <div class="bottom"><div class="compare">
+              <div class="col bad">
+                <span class="tag">Любитель</span><strong>Торгует на эмоциях</strong>
+                <ul><li>Заходит без плана</li><li>Двигает стоп «на глаз»</li><li>Мстит рынку после минуса</li><li>Меняет стратегию каждую неделю</li></ul>
+              </div>
+              <div class="col good">
+                <span class="tag">Системный</span><strong>Торгует по чек-листу</strong>
+                <ul><li>Заход только по сетапу</li><li>Стоп и тейк заданы до входа</li><li>После минуса — журнал, не рынок</li><li>Меняет систему по статистике, не по эмоциям</li></ul>
+              </div>
+            </div></div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:57%"></span></div><div class="label">4 / 7</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 17 before/after -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">17 · Before / After</div><span class="desc">Два фото бок о бок с лейблами + summary</span><span class="schema">{kicker, title, before: {photo, name, desc}, after: {photo, name, desc}, summary}</span></div><span class="tag">17</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">3/8</div></div>
+            <div class="copy"><div class="kicker">Кейс · трансформация</div><h2 class="titleM">Журнал сделок: <span class="gold">было / стало</span> за 3 месяца</h2></div>
+            <div class="ba-grid">
+              <div class="ba-cell before">
+                <div class="lbl">Было</div>
+                <div class="photo"><div class="ph-label"><div class="ico">📉</div><div class="lbl">Скрин до</div><div class="dim">450 × 450</div></div></div>
+                <div class="cap"><strong>Хаос</strong>Записи раз в неделю, без скринов и без причин входа. Стратегия неясная.</div>
+              </div>
+              <div class="ba-arrow">→</div>
+              <div class="ba-cell after">
+                <div class="lbl">Стало</div>
+                <div class="photo"><div class="ph-label"><div class="ico">📈</div><div class="lbl">Скрин после</div><div class="dim">450 × 450</div></div></div>
+                <div class="cap"><strong>Система</strong>Каждая сделка: скрин, сетап, эмоции, итог. 200+ записей и видна статистика.</div>
+              </div>
+            </div>
+            <div class="ba-summary">Главное изменение — не интерфейс журнала, а <strong>привычка</strong>. Без записи нет торговли. Точка входа: 14 минут после закрытия рынка, всегда.</div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:38%"></span></div><div class="label">3 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 21 vs -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">21 · Vs · сравнение продуктов</div><span class="desc">A vs B: лого, название, чек-листы</span><span class="schema">{kicker, title, side_a: {logo, name, points[]}, side_b: {logo, name, points[]}}</span></div><span class="tag">21</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">7/8</div></div>
+            <div class="copy"><div class="kicker">Сравнение · апрель 2026</div><h2 class="titleM">Claude Opus 4.7 <span class="gold">vs</span> GPT-5</h2></div>
+            <div class="vs-grid">
+              <div class="vs-cell">
+                <div class="photo"><div class="ph-label"><div class="ico">🅰️</div><div class="lbl">Logo A</div></div></div>
+                <div class="nm">Claude 4.7</div>
+                <ul><li>Лучший в коде и агентах</li><li>200K контекст, 1M по запросу</li><li>Skills + MCP из коробки</li><li>Цена: $15 / $75 за 1M</li></ul>
+              </div>
+              <div class="vs-mid"><div class="vs-pill">VS</div></div>
+              <div class="vs-cell">
+                <div class="photo"><div class="ph-label"><div class="ico">🅾️</div><div class="lbl">Logo B</div></div></div>
+                <div class="nm">GPT-5</div>
+                <ul><li>Сильный мультимодал</li><li>128K контекст по умолчанию</li><li>Function calling, плагины</li><li>Цена: $10 / $30 за 1M</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:88%"></span></div><div class="label">7 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== E. ЦИТАТЫ И СОЦ =================== -->
+<section class="sec" id="E">
+  <div class="sec-h"><span class="ix">E</span><h2>Цитаты и соц</h2><span class="sub">4 пресета · слова других людей</span></div>
+  <p class="sec-desc">Цитаты — социальное доказательство и контент для разбора. 06 — большая собственная мысль, 15 — мок-плашка X-твита, 16 — мок Telegram-сообщения, 19 — отзыв клиента с фото.</p>
+  <div class="slide-grid">
+
+    <!-- 06 quote -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">06 · Quote · крупная мысль</div><span class="desc">Одна формула крупно</span><span class="schema">{quote, attribution}</span></div><span class="tag">06</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">6/7</div></div>
+            <div class="quoteWrap">
+              <div class="quoteMark">"</div>
+              <p class="quoteText">Сначала разбогатей в <span class="gold">тестере</span>. Потом <span class="gold">иди</span> в рынок.</p>
+              <p class="quoteBy">— Правило, которое экономит десятки тысяч долларов</p>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:85%"></span></div><div class="label">6 / 7</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 15 X quote -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">15 · X / Twitter цитата</div><span class="desc">Мок-плашка твита + твой комментарий</span><span class="schema">{author, handle, avatar, body, views, reposts, likes, your_take}</span></div><span class="tag">15</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">1/8</div></div>
+            <div class="copy"><div class="kicker">X · цитата дня</div></div>
+            <div class="x-card">
+              <div class="x-head">
+                <div class="x-avatar photo"><div class="ph-label"><div class="ico">👤</div><div class="lbl">Avatar</div></div></div>
+                <div class="x-name">
+                  <div class="nm">Sam Altman <svg viewBox="0 0 22 22"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"/></svg></div>
+                  <div class="un">@sama · 21 апр</div>
+                </div>
+                <div class="x-logo"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+              </div>
+              <p class="x-body">GPT-5 это уже скоро. Но настоящий прорыв не в самой модели — он в <span class="gold">агентных сценариях</span>, где LLM становится исполнителем, а не собеседником.</p>
+              <div class="x-meta"><span><strong>2,4M</strong> просмотров</span><span class="dot"></span><span><strong>14K</strong> репостов</span><span class="dot"></span><span><strong>89K</strong> лайков</span></div>
+            </div>
+            <div class="divider"><div class="ln"></div><div class="lab">Что это значит</div><div class="ln"></div></div>
+            <p class="take">Альтман проговорил то, что Anthropic уже год показывает на практике через Claude Code и MCP. <strong>Революция не в чате</strong> — она в инструментах, которые модель умеет дёргать сама.</p>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:13%"></span></div><div class="label">1 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 16 TG repost -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">16 · Telegram-репост</div><span class="desc">Мок сообщения из канала</span><span class="schema">{channel_name, channel_handle, channel_logo, time, text, reactions, views, your_take}</span></div><span class="tag">16</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">2/8</div></div>
+            <div class="copy"><div class="kicker">Канал · разбор поста</div></div>
+            <div class="tg-card">
+              <div class="tg-head">
+                <div class="tg-avatar photo"><div class="ph-label"><div class="ico">📡</div><div class="lbl">Logo</div></div></div>
+                <div class="tg-name">
+                  <div class="nm">The Macro Brief <svg viewBox="0 0 22 22"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"/></svg></div>
+                  <div class="un">@macrobrief · 248K подписчиков</div>
+                </div>
+                <div class="tg-time">14:32</div>
+              </div>
+              <p class="tg-text">ФРС держит паузу. Но три участника комитета уже <strong>проголосовали за снижение</strong> — впервые за 8 месяцев. Это не сигнал к ралли, это первый шёпот разворота.</p>
+              <div class="tg-react"><span class="pill">🔥 1,2K</span><span class="pill">👍 842</span><span class="pill">🤔 318</span><span class="views">👁 47K</span></div>
+            </div>
+            <div class="divider"><div class="ln"></div><div class="lab">Мой разбор</div><div class="ln"></div></div>
+            <p class="take">Рынок уже отыгрывает не <strong>сегодняшнее решение</strong>, а сентябрь. Длинные облигации и золото — самые интересные инструменты на ближайшие 6 недель.</p>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:25%"></span></div><div class="label">2 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 19 testimonial -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">19 · Testimonial · отзыв</div><span class="desc">Фото клиента + цитата + имя/роль</span><span class="schema">{photo, quote, name, role}</span></div><span class="tag">19</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">5/8</div></div>
+            <div class="copy"><div class="kicker">Отзыв ученика</div></div>
+            <div class="test-grid">
+              <div class="photo"><div class="ph-label"><div class="ico">👤</div><div class="lbl">Фото клиента</div><div class="dim">380 × 380</div></div></div>
+              <div class="test-body">
+                <div class="test-mark">"</div>
+                <p class="test-quote">До PRIBYTOK я три года просто <strong>сливал депозиты</strong>. Не потому что глупый, а потому что без системы. Сейчас торгую по чек-листу 6 месяцев — и впервые в плюсе стабильно.</p>
+                <div class="test-by"><div class="nm">Артём К.</div><div class="role">Системный трейдер · Москва · 2024 — наст. время</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:63%"></span></div><div class="label">5 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== F. ОБРАЗОВАНИЕ =================== -->
+<section class="sec" id="F">
+  <div class="sec-h"><span class="ix">F</span><h2>Образование</h2><span class="sub">4 пресета · объяснения и разборы</span></div>
+  <p class="sec-desc">Под обучающий контент: 10 — разбор графика, 11 — пошаговый туториал со скринами, 14 — концепт-карта (RAG, опционы, стейкинг), 20 — хронология циклов или релизов.</p>
+  <div class="slide-grid">
+
+    <!-- 10 chart-showcase -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">10 · Chart-showcase</div><span class="desc">Скрин графика + три полосы insight</span><span class="schema">{kicker, title, chart_photo, insights[3]: {label, name, desc}}</span></div><span class="tag">10</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">3/8</div></div>
+            <div class="copy"><div class="kicker">BTC · 1H · 21 апр</div><h2 class="titleM">Сетап на отбой от <span class="gold">66 200</span></h2></div>
+            <div class="chart-zone"><div class="photo"><div class="ph-label"><div class="ico">📈</div><div class="lbl">Скриншот графика / TradingView</div><div class="dim">1008 × 560</div></div></div></div>
+            <div class="insight-strip">
+              <div class="ist"><span class="lab">Что вижу</span><strong>Двойное дно</strong><span>Цена дважды отбилась от уровня поддержки 66 200 на 1H.</span></div>
+              <div class="ist"><span class="lab">Что делаю</span><strong>Лонг с риском 1%</strong><span>Стоп под последний минимум, тейк до 68 400.</span></div>
+              <div class="ist"><span class="lab">Чего жду</span><strong>Ретест 67 100</strong><span>Если закрепится — добор позиции на 0,5%.</span></div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:42%"></span></div><div class="label">3 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 11 tutorial -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">11 · Tutorial · 3 шага</div><span class="desc">3 строки [номер][скрин][подпись]</span><span class="schema">{kicker, title, steps[3]: {idx, photo, name, desc}}</span></div><span class="tag">11</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide light">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">4/8</div></div>
+            <div class="copy"><div class="kicker">Туториал · Claude Code</div><h2 class="titleM">3 шага, чтобы запустить <span class="gold">скилл</span> у себя</h2></div>
+            <div class="tut">
+              <div class="trow"><div class="num">1</div><div class="photo"><div class="ph-label"><div class="ico">🖼</div><div class="lbl">Скриншот шага 1</div></div></div><div class="txt"><strong>Установи Claude Code</strong><span>Один npm-пакет. Авторизуешься через Anthropic-аккаунт за 30 секунд.</span></div></div>
+              <div class="trow"><div class="num">2</div><div class="photo"><div class="ph-label"><div class="ico">🖼</div><div class="lbl">Скриншот шага 2</div></div></div><div class="txt"><strong>Положи SKILL.md в проект</strong><span>Папка .claude/skills/carousel-brand/ — Claude увидит сам.</span></div></div>
+              <div class="trow"><div class="num">3</div><div class="photo"><div class="ph-label"><div class="ico">🖼</div><div class="lbl">Скриншот шага 3</div></div></div><div class="txt"><strong>Запроси карусель</strong><span>«Сделай карусель про X» — бренд, шрифты, фоны подтянутся.</span></div></div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:57%"></span></div><div class="label">4 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 14 concept map -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">14 · Concept-map · explainer</div><span class="desc">Центральный термин + 4 связанные карточки</span><span class="schema">{kicker, title, center_term, nodes[4]: {position, name, desc}}</span></div><span class="tag">14</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">7/8</div></div>
+            <div class="copy"><div class="kicker">AI · ликбез</div><h2 class="titleM">Что такое <span class="gold">RAG</span> и зачем он нужен</h2></div>
+            <div class="cmap">
+              <svg class="lines" viewBox="0 0 1008 760" preserveAspectRatio="none">
+                <path d="M 150 90 Q 504 200 504 380" />
+                <path d="M 858 90 Q 504 200 504 380" />
+                <path d="M 150 670 Q 504 560 504 380" />
+                <path d="M 858 670 Q 504 560 504 380" />
+              </svg>
+              <div class="center">RAG</div>
+              <div class="node tl"><strong>1 · Запрос</strong><span>Пользователь задаёт вопрос модели на естественном языке.</span></div>
+              <div class="node tr"><strong>2 · Поиск</strong><span>Система ищет релевантные куски в твоей базе документов.</span></div>
+              <div class="node bl"><strong>3 · Контекст</strong><span>Найденное подкладывается модели как фактическая опора.</span></div>
+              <div class="node br"><strong>4 · Ответ</strong><span>Модель отвечает уже со ссылкой на твои данные.</span></div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:88%"></span></div><div class="label">7 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+    <!-- 20 timeline -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">20 · Timeline · хронология</div><span class="desc">5 маркеров с датами и событиями</span><span class="schema">{kicker, title, marks[5]: {date, event, desc, status}}</span></div><span class="tag">20</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">6/8</div></div>
+            <div class="copy"><div class="kicker">Цикл BTC · halvings</div><h2 class="titleM">Биткоин: 4 халвинга и <span class="gold">5-й</span> впереди</h2></div>
+            <div class="tl-wrap">
+              <div class="tl-line"><div class="fill"></div></div>
+              <div class="tl-marks">
+                <div class="tl-mark"><div class="date">2012</div><div class="ev">1-й халвинг</div><div class="ds">$12 → $1 100 за год</div></div>
+                <div class="tl-mark"><div class="date">2016</div><div class="ev">2-й халвинг</div><div class="ds">$650 → $19 500 за 18 мес</div></div>
+                <div class="tl-mark"><div class="date">2020</div><div class="ev">3-й халвинг</div><div class="ds">$8 700 → $69 000</div></div>
+                <div class="tl-mark"><div class="date">2024</div><div class="ev">4-й халвинг</div><div class="ds">$64 000 → ?</div></div>
+                <div class="tl-mark future"><div class="date">2028</div><div class="ev">5-й халвинг</div><div class="ds">Эмиссия упадёт до 1,56%</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:75%"></span></div><div class="label">6 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== G. НОВОСТИ =================== -->
+<section class="sec" id="G">
+  <div class="sec-h"><span class="ix">G</span><h2>Новости и комментарии</h2><span class="sub">1 пресет · реакция на повестку</span></div>
+  <p class="sec-desc">Главный пресет под комментарии новостей AI/финансов: мок-плашка заголовка от источника + твой разбор «что это значит». Самый рабочий формат для регулярного контент-потока.</p>
+  <div class="slide-grid">
+
+    <!-- 13 news-reaction -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">13 · News-reaction</div><span class="desc">Заголовок от источника + разбор</span><span class="schema">{source_name, source_date, headline, your_take}</span></div><span class="tag">13</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide dark">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">6/8</div></div>
+            <div class="copy"><div class="kicker">Новость дня</div></div>
+            <div class="headline-card">
+              <div class="src"><span class="dot"></span>BLOOMBERG · 21 АПР 2026</div>
+              <h3 class="hl">ФРС <span class="gold">оставила</span> ставку без изменений на уровне 4,25–4,50%</h3>
+            </div>
+            <div class="divider"><div class="ln"></div><div class="lab">Что это значит</div><div class="ln"></div></div>
+            <p class="take">Пауэлл прямо сказал: спешить не будут. Для рынков это <strong>не сигнал к ралли</strong>, а сигнал «закладывайтесь на дольше». Длинные ставки выше — длинные дюрации проигрывают, кэш и короткие трежеря снова интересны.</p>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:85%"></span></div><div class="label">6 / 8</div></div>
+          <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+        </article>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== H. CTA =================== -->
+<section class="sec" id="H">
+  <div class="sec-h"><span class="ix">H</span><h2>Финал · CTA</h2><span class="sub">1 пресет · последний слайд</span></div>
+  <p class="sec-desc">Закрывающий слайд карусели: золотой градиент, кодовое слово для подписки и финальный буллет про «перешли другу».</p>
+  <div class="slide-grid">
+
+    <!-- 07 CTA -->
+    <div class="tile">
+      <div class="tile-meta"><div><div class="name">07 · CTA · финал</div><span class="desc">Призыв + бонус-слово + share</span><span class="schema">{kicker, title, lead, cta_word, cta_desc, share_text}</span></div><span class="tag">07</span></div>
+      <div class="slide-frame"><div class="slide-scaled">
+        <article class="slide cta">
+          <div class="safe">
+            <div class="topline"><div class="logo">PRIBYTOK</div><div class="counter">7/7</div></div>
+            <div class="copy">
+              <div class="kicker">Финальный вывод</div>
+              <h2 class="titleCTA">Хватит <span class="gold">кормить</span> проп-фирмы. Пора <span class="gold">забирать своё</span>.</h2>
+              <p class="lead">Это не лотерея. Это система, дисциплина и холодный расчёт. Если хочешь перестать сливать взносы — тебе нужен маршрут.</p>
+            </div>
+            <div class="bottom">
+              <div class="ctaPanel">
+                <div class="ctaWord">Пиши «ПЕРЕХОД»</div>
+                <p>Пришлю PDF «Дорожная карта: из найма в трейдинг за 6 месяцев». С чего начать, как собрать статистику и выйти на управление $20 000.</p>
+              </div>
+              <div class="bullet">Перешли этот пост другу-трейдеру, если не хочешь, чтобы он дальше спонсировал проп-индустрию.</div>
+            </div>
+          </div>
+          <div class="progress"><div class="bar"><span style="width:100%"></span></div><div class="label">7 / 7</div></div>
+        </article>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="legend-box">
+  <strong>Готово к телеграм-агенту.</strong> Каждый пресет — это типизированный «контракт данных» (поля показаны под названием). Следующий шаг: <code>brand.css</code> с токенами, <code>SKILL.md</code> с описанием для Claude Code, <code>schemas/*.json</code> с JSON-схемами всех 22 пресетов и Puppeteer-рендерер, который из <code>{preset, data}</code> делает PNG 1080×1350. Когда дойдём до агента — он будет получать тему, выбирать пресет под формат (новость → 13, твит → 15, кейс → 17, KPI → 18) и вызывать рендерер с заполненной схемой.
+</div>
+
+</div>
+
+<script>
+  function rescale(){
+    document.querySelectorAll('.slide-frame').forEach(f=>{
+      const w=f.clientWidth; const s=w/1080;
+      const inner=f.querySelector('.slide-scaled');
+      if(inner){
+        inner.style.transform=`scale(${s})`;
+        inner.style.width='1080px';
+        inner.style.height='1350px';
+        f.style.height=(1350*s)+'px';
+      }
+    });
+  }
+  window.addEventListener('load',rescale);
+  window.addEventListener('resize',rescale);
+</script>
+</body>
+</html>

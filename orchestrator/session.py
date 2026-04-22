@@ -7,8 +7,8 @@ from config.settings import BRAND
 from core.models import SlideDeck, TokenUsage
 
 
-def _default_theme() -> str:
-    return BRAND.default_theme()
+def _default_format() -> str:
+    return BRAND.default_format()
 
 
 @dataclass
@@ -16,14 +16,13 @@ class Session:
     user_id: int
     raw_text: str = ""
     deck: SlideDeck | None = None
-    html_per_slide: list[str] = field(default_factory=list)
     edit_history: list[str] = field(default_factory=list)
     usage_total: TokenUsage = field(default_factory=TokenUsage)
     updated_at: float = field(default_factory=time.time)
     approval_message_id: int | None = None
-    backgrounds: dict[int, bytes] = field(default_factory=dict)  # slide_index -> image bytes
-    preset: str = "standard"
-    theme: str = field(default_factory=_default_theme)
+    # slide_index (1-based) -> raw image bytes
+    images: dict[int, bytes] = field(default_factory=dict)
+    format: str = field(default_factory=_default_format)
 
     def touch(self) -> None:
         self.updated_at = time.time()

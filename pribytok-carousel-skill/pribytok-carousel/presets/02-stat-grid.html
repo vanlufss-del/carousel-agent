@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>{{counter}} · {{kicker}}</title>
+<link rel="stylesheet" href="../brand/brand.css" />
+</head>
+<body>
+<article class="slide light">
+  <div class="safe">
+    <div class="topline">
+      <div class="logo">{{logo}}</div>
+      <div class="counter">{{counter}}</div>
+    </div>
+    <div class="copy">
+      <div class="kicker">{{kicker}}</div>
+      <h2 class="titleM">{{{title_html}}}</h2>
+      <p class="body">{{body}}</p>
+    </div>
+    <div class="bottom">
+      <div class="grid3">
+        {{#stats}}
+        <div class="stat">
+          <div class="num">{{num}}</div>
+          <strong>{{name}}</strong>
+          <span>{{desc}}</span>
+        </div>
+        {{/stats}}
+      </div>
+      {{#note}}<div class="note">{{note}}</div>{{/note}}
+    </div>
+  </div>
+  <div class="progress"><div class="bar"><span style="width:{{progress_pct}}%"></span></div><div class="label">{{counter}}</div></div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</article>
+</body>
+</html>

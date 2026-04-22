@@ -1,41 +1,53 @@
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import structlog
 
-from config.settings import BRAND
-from core.cache import LRUCache, hash_key
+from config.settings import BRAND, get_settings
+from core.catalog import PresetCatalog
 from core.llm_client import LLMClient
 from core.models import SlideDeck, TokenUsage
-from core.validators import clamp_count, enforce_limits, fix_structure
 
 log = structlog.get_logger(__name__)
 
 
-def _fmt_list(xs: list[str]) -> str:
-    return ", ".join(xs)
+# Last-resort fallback deck: minimal valid carousel when LLM fails.
+_FALLBACK_IDS = ["01-cover-hero", "13-news-reaction", "07-cta"]
 
 
-def _build_system_prompt(brand: dict[str, Any], lim: dict[str, Any]) -> str:
-    voice = brand["brand"]["voice"]
+def _build_format_constraints(fmt: dict[str, Any]) -> str:
+    lines: list[str] = []
+    allowed = fmt["allowed_presets"]
+    seq = fmt["suggested_sequence"]
+    if allowed:
+        lines.append(f"ALLOWED_PRESETS: {', '.join(allowed)}")
+        lines.append("Используй ТОЛЬКО пресеты из этого списка. Не выходи за рамки.")
+    else:
+        lines.append("ALLOWED_PRESETS: все 22 пресета из каталога.")
+    if seq:
+        lines.append(f"SUGGESTED_SEQUENCE: {' → '.join(seq)}")
+        lines.append("Это рекомендация по порядку. Можно отклоняться, если текст требует.")
+    return "\n".join(lines)
+
+
+def _build_system_prompt(
+    *, brand: dict[str, Any], fmt: dict[str, Any], catalog: PresetCatalog
+) -> str:
+    cl_min, cl_max = BRAND.carousel_limits()
     tpl = BRAND.system_template
     return tpl.format(
         brand_name=brand["brand"]["name"],
         brand_tagline=brand["brand"].get("tagline", ""),
-        voice_tone=_fmt_list(voice.get("tone", [])),
-        voice_avoid=_fmt_list(voice.get("avoid", [])),
-        title_max_chars=lim["title_max_chars"],
-        body_max_chars=lim["body_max_chars"],
-        list_max_items=lim["list_max_items"],
-        list_item_max_chars=lim["list_item_max_chars"],
-        list_item_title_max_chars=lim.get("list_item_title_max_chars", 32),
-        quote_max_chars=lim["quote_max_chars"],
-        eyebrow_max_chars=lim.get("eyebrow_max_chars", 28),
-        keyword_max_chars=lim.get("keyword_max_chars", 18),
-        cta_text_max_chars=lim.get("cta_text_max_chars", 180),
-        total_slides_min=lim["total_slides"]["min"],
-        total_slides_max=lim["total_slides"]["max"],
+        voice_rules=catalog.voice_text,
+        preset_catalog=catalog.catalog_text,
+        format_name=fmt["name"],
+        format_description=fmt["description"],
+        format_hint=fmt["hint"] or "(нет специфических подсказок)",
+        format_constraints=_build_format_constraints(fmt),
+        min_slides=cl_min,
+        max_slides=cl_max,
     )
 
 
@@ -45,16 +57,11 @@ def _build_user_prompt(
     target_count: int,
     edit_instruction: str | None,
     previous_slides_json: str | None,
-    preset_name: str,
-    preset_hint: str,
 ) -> str:
     parts = [
         f"TEXT:\n{text.strip()}",
         f"TARGET_SLIDE_COUNT: {target_count}",
-        f"PRESET: {preset_name}",
     ]
-    if preset_hint:
-        parts.append(f"PRESET_GUIDANCE:\n{preset_hint}")
     if edit_instruction:
         parts.append(f"EDIT_INSTRUCTION:\n{edit_instruction.strip()}")
     if previous_slides_json:
@@ -62,60 +69,72 @@ def _build_user_prompt(
     return "\n\n".join(parts)
 
 
+def _sanitize(deck: SlideDeck, catalog: PresetCatalog) -> SlideDeck:
+    """Filter unknown preset_ids, ensure last slide is 07-cta."""
+    kept = [s for s in deck.slides if catalog.is_known(s.preset_id)]
+    if not kept:
+        return deck
+    # Force last = 07-cta if it's in our known set.
+    if catalog.is_known("07-cta") and kept[-1].preset_id != "07-cta":
+        cta_seen = next((s for s in kept if s.preset_id == "07-cta"), None)
+        if cta_seen is not None:
+            kept = [s for s in kept if s.preset_id != "07-cta"] + [cta_seen]
+    deck.slides = kept
+    return deck
+
+
 class ContentSkill:
-    def __init__(self, llm: LLMClient | None = None) -> None:
+    def __init__(
+        self,
+        llm: LLMClient | None = None,
+        catalog: PresetCatalog | None = None,
+    ) -> None:
         self._llm = llm or LLMClient()
-        self._cache: LRUCache = LRUCache(max_items=128)
+        self._catalog = catalog or PresetCatalog(get_settings().skill_path)
+
+    @property
+    def catalog(self) -> PresetCatalog:
+        return self._catalog
+
+    def reload_catalog(self) -> None:
+        self._catalog.reload()
 
     async def generate(
         self,
         *,
         text: str,
+        format_name: str | None = None,
         target_count: int | None = None,
         edit_instruction: str | None = None,
         previous: SlideDeck | None = None,
-        preset: str | None = None,
     ) -> tuple[SlideDeck, TokenUsage]:
         brand = BRAND.data
-        resolved = BRAND.resolve_preset(preset)
-        lim = resolved["limits"]
-        target = target_count or int(resolved["target_slides"])
+        fmt = BRAND.resolve_format(format_name)
+        target = target_count or fmt["target_slides"]
 
-        # Cache only "clean" first-pass generations, not edits.
-        cache_key: str | None = None
-        if not edit_instruction and previous is None:
-            cache_key = hash_key(
-                "content", text, target, brand["brand"]["name"], resolved["name"]
-            )
-            cached = self._cache.get(cache_key)
-            if cached is not None:
-                deck, usage = cached
-                log.info("content.cache_hit", key=cache_key[:12])
-                return deck.model_copy(deep=True), usage
-
-        system_prompt = _build_system_prompt(brand, lim)
+        system_prompt = _build_system_prompt(
+            brand=brand, fmt=fmt, catalog=self._catalog
+        )
         user_prompt = _build_user_prompt(
             text=text,
             target_count=target,
             edit_instruction=edit_instruction,
             previous_slides_json=(
-                previous.model_dump_json() if previous is not None else None
+                json.dumps(previous.model_dump(), ensure_ascii=False)
+                if previous is not None
+                else None
             ),
-            preset_name=resolved["name"],
-            preset_hint=resolved["tone_hint"],
         )
 
+        llm_cfg = BRAND.llm_settings()
         deck, usage = await self._llm.generate_slides(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
-            temperature=float(brand["llm"]["temperature"]),
-            max_output_tokens=int(brand["llm"]["max_output_tokens"]),
+            temperature=float(llm_cfg.get("temperature", 0.7)),
+            max_output_tokens=int(llm_cfg.get("max_output_tokens", 4000)),
         )
-
-        deck = fix_structure(deck)
-        deck = enforce_limits(deck, lim)
-        deck = clamp_count(deck, lim["total_slides"])
-
-        if cache_key is not None:
-            self._cache.set(cache_key, (deck.model_copy(deep=True), usage))
+        deck = _sanitize(deck, self._catalog)
+        if not deck.slides:
+            log.warning("content.empty_deck_fallback")
+            deck = SlideDeck(slides=[])  # caller will handle empty
         return deck, usage

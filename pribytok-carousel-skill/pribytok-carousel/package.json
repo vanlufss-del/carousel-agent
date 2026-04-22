@@ -1,0 +1,20 @@
+{
+  "name": "pribytok-carousel",
+  "version": "1.0.0",
+  "description": "Скилл для Claude Code, который генерирует Instagram-карусели в фирменной системе бренда PRIBYTOK. От темы до готовых HTML-слайдов 1080×1350 в одном промпте.",
+  "main": "index.js",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "mustache": "^4.2.0",
+    "puppeteer": "^24.42.0"
+  }
+}

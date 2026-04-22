@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>{{counter}} · {{kicker}}</title>
+<link rel="stylesheet" href="../brand/brand.css" />
+</head>
+<body>
+<article class="slide dark">
+  <div class="safe">
+    <div class="topline">
+      <div class="logo">{{logo}}</div>
+      <div class="counter">{{counter}}</div>
+    </div>
+    <div class="copy">
+      <div class="kicker">{{kicker}}</div>
+      <h2 class="titleM">{{{title_html}}}</h2>
+    </div>
+    <div class="cmap">
+      <svg class="lines" viewBox="0 0 1008 760" preserveAspectRatio="none">
+        <path d="M 160 120 Q 504 380 504 380" />
+        <path d="M 848 120 Q 504 380 504 380" />
+        <path d="M 160 640 Q 504 380 504 380" />
+        <path d="M 848 640 Q 504 380 504 380" />
+      </svg>
+      <div class="center">{{center_term}}</div>
+      {{#nodes}}
+      <div class="node {{position}}">
+        <strong>{{name}}</strong>
+        <span>{{desc}}</span>
+      </div>
+      {{/nodes}}
+    </div>
+  </div>
+  <div class="progress"><div class="bar"><span style="width:{{progress_pct}}%"></span></div><div class="label">{{counter}}</div></div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</article>
+</body>
+</html>

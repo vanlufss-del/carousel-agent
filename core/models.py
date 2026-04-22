@@ -1,53 +1,22 @@
 from __future__ import annotations
 
-from enum import Enum
-from typing import Literal
+from typing import Any
 
-from pydantic import BaseModel, Field, field_validator
-
-
-class TemplateType(str, Enum):
-    HOOK = "hook"
-    QUOTE = "quote"
-    LIST = "list"
-    CTA = "cta"
+from pydantic import BaseModel, Field
 
 
 class Slide(BaseModel):
-    """One carousel slide. Extra fields are accepted and ignored to tolerate minor LLM drift."""
+    """One carousel slide. preset_id refers to a PRIBYTOK carousel preset
+    (e.g. '13-news-reaction'); data holds the fields defined by that preset's schema."""
 
     model_config = {"extra": "ignore"}
 
-    index: int = Field(..., ge=1, le=20)
-    template_type: TemplateType
-    title: str = Field(..., min_length=1)
-    body: str | None = None
-    items: list[str] | None = None
-    author: str | None = None
-    eyebrow: str | None = None          # small stamp above the title
-    keyword: str | None = None          # cta: keyword for comments
-    cta_text: str | None = None         # cta: text to the right of keyword
-
-    @field_validator("items")
-    @classmethod
-    def _strip_items(cls, v: list[str] | None) -> list[str] | None:
-        if v is None:
-            return None
-        cleaned = [x.strip() for x in v if x and x.strip()]
-        return cleaned or None
+    preset_id: str
+    data: dict[str, Any] = Field(default_factory=dict)
 
 
 class SlideDeck(BaseModel):
     slides: list[Slide]
-
-
-class RenderJob(BaseModel):
-    mode: Literal["preview", "final"]
-    html_per_slide: list[str]
-    width: int
-    height: int
-    scale: int
-    quality: int | None = None
 
 
 class TokenUsage(BaseModel):

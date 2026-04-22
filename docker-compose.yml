@@ -1,9 +1,25 @@
 services:
+  renderer:
+    build: ./renderer
+    restart: unless-stopped
+    volumes:
+      - ./pribytok-carousel-skill/pribytok-carousel:/skill:ro
+    environment:
+      SKILL_DIR: /skill
+      PORT: "3000"
+      NODE_ENV: production
+    expose:
+      - "3000"
+
   bot:
     build: .
     restart: unless-stopped
     env_file: .env
+    environment:
+      RENDERER_URL: http://renderer:3000
     volumes:
       - ./config/brand_config.yaml:/app/config/brand_config.yaml:ro
       - ./assets:/app/assets:ro
       - ./tmp:/app/tmp
+    depends_on:
+      - renderer

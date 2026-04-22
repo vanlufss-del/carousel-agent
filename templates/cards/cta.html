@@ -1,9 +1,0 @@
-{% extends "cards/base.html" %}
-{% block content %}
-  <h2 class="title">{{ slide.title | gold_accent }}</h2>
-  {% if slide.body %}<p class="intro">{{ slide.body }}</p>{% endif %}
-  <div class="cta-wrap">
-    {% if slide.keyword %}<div class="cta-big">{{ slide.keyword }}</div>{% endif %}
-    {% if slide.cta_text %}<div class="cta-note">{{ slide.cta_text }}</div>{% endif %}
-  </div>
-{% endblock %}

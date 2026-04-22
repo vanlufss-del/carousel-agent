@@ -8,8 +8,7 @@ import structlog
 from config.settings import TMP_DIR
 from core.models import SlideDeck
 from skills.content import ContentSkill
-from skills.render import RenderSkill, RenderMode
-from skills.template import TemplateSkill
+from skills.render import RenderMode, RenderSkill, build_slides_payload
 
 from .session import Session
 
@@ -20,11 +19,9 @@ class Pipeline:
     def __init__(
         self,
         content: ContentSkill | None = None,
-        templater: TemplateSkill | None = None,
         renderer: RenderSkill | None = None,
     ) -> None:
         self.content = content or ContentSkill()
-        self.templater = templater or TemplateSkill()
         self.renderer = renderer or RenderSkill()
 
     async def generate(
@@ -36,8 +33,8 @@ class Pipeline:
     ) -> SlideDeck:
         if text is not None:
             session.raw_text = text
-            # New source text starts a fresh visual session; drop old backgrounds.
-            session.backgrounds.clear()
+            # New source text starts fresh visual session — drop attached images.
+            session.images.clear()
         if edit_instruction:
             session.edit_history.append(edit_instruction)
 
@@ -45,36 +42,22 @@ class Pipeline:
             text=session.raw_text,
             edit_instruction=edit_instruction,
             previous=session.deck if edit_instruction else None,
-            preset=session.preset,
+            format_name=session.format,
         )
         session.deck = deck
-        # Drop backgrounds whose index is no longer in the new deck.
-        valid = {s.index for s in deck.slides}
-        session.backgrounds = {i: b for i, b in session.backgrounds.items() if i in valid}
-        session.html_per_slide = self.templater.render_deck(
-            deck, session.backgrounds, session.theme
-        )
+        # Drop images whose slide index is out of range after regeneration.
+        valid = set(range(1, len(deck.slides) + 1))
+        session.images = {i: b for i, b in session.images.items() if i in valid}
         session.add_usage(usage)
         session.touch()
         return deck
-
-    def refresh_html(self, session: Session) -> None:
-        """Re-render HTML for current deck + current backgrounds. No LLM call."""
-        assert session.deck is not None
-        session.html_per_slide = self.templater.render_deck(
-            session.deck, session.backgrounds, session.theme
-        )
-        session.touch()
 
     async def render(
         self,
         session: Session,
         mode: RenderMode,
     ) -> list[Path]:
-        if not session.html_per_slide:
-            assert session.deck is not None
-            session.html_per_slide = self.templater.render_deck(
-                session.deck, session.backgrounds, session.theme
-            )
+        assert session.deck is not None, "render() called before generate()"
+        payload = build_slides_payload(session.deck.slides, session.images)
         out_dir = TMP_DIR / f"u{session.user_id}-{int(time.time())}-{mode}"
-        return await self.renderer.render(session.html_per_slide, mode, out_dir)
+        return await self.renderer.render(payload, mode, out_dir)

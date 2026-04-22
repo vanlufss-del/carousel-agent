@@ -1,0 +1,525 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRIBYTOK Carousel Presets · all 22 schemas",
+  "description": "Каталог всех пресетов карусели PRIBYTOK с описаниями полей и ограничениями. Используется Claude Code для генерации валидных данных под рендер.",
+  "version": "1.0.0",
+  "common_fields": {
+    "logo": {
+      "type": "string",
+      "default": "PRIBYTOK",
+      "description": "Текст в плашке логотипа в верхнем левом углу. Всегда 'PRIBYTOK'."
+    },
+    "counter": {
+      "type": "string",
+      "pattern": "^\\d+/\\d+$",
+      "description": "Номер слайда в формате 'N/M'. Например '3/8'."
+    },
+    "progress_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Заполнение прогресс-бара. Считается как (N / M) * 100."
+    },
+    "kicker": {
+      "type": "string",
+      "max_length": 32,
+      "description": "Маленькая золотая плашка над заголовком. ВСЕГДА UPPERCASE. Категория, дата, тип контента. Например 'AI · АПРЕЛЬ 2026' или 'НОВОСТЬ ДНЯ'."
+    },
+    "title_html": {
+      "type": "string",
+      "max_length": 120,
+      "description": "Заголовок. Может содержать <span class='gold'>...</span> для выделения 1–2 ключевых слов золотым цветом. UPPERCASE применяется через CSS, в данных пиши обычным регистром."
+    },
+    "lead": {
+      "type": "string",
+      "max_length": 220,
+      "description": "Подзаголовок-лид. 1–2 предложения. Развивает мысль заголовка."
+    },
+    "body": {
+      "type": "string",
+      "max_length": 200,
+      "description": "Основной текст в карточке."
+    }
+  },
+  "presets": {
+    "01-cover-hero": {
+      "id": "01-cover-hero",
+      "name": "Cover · hero-photo",
+      "group": "A. Обложки",
+      "use_for": "Первый слайд карусели с фоновым фото. Манифест, провокационная мысль.",
+      "theme": "hero",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 100 },
+        "lead": { "$ref": "#/common_fields/lead", "required": true, "max_length": 180 },
+        "background_image": { "type": "string", "format": "url-or-path", "required": false, "description": "URL или путь к фоновому фото 1080×1350. Если не задано — рендерится как градиентный фон." }
+      }
+    },
+
+    "02-stat-grid": {
+      "id": "02-stat-grid",
+      "name": "Stat-grid · 3 числа",
+      "group": "B. Данные и числа",
+      "use_for": "Три параллельные метрики с подписями. Сравнение структуры, разбор пропорций.",
+      "theme": "light",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true },
+        "body": { "$ref": "#/common_fields/body", "required": true },
+        "stats": {
+          "type": "array",
+          "minItems": 3, "maxItems": 3,
+          "items": {
+            "type": "object",
+            "fields": {
+              "num": { "type": "string", "max_length": 8, "description": "Большое число, например '$100K', '10%', '23'." },
+              "name": { "type": "string", "max_length": 22, "description": "Название метрики." },
+              "desc": { "type": "string", "max_length": 100, "description": "Краткое пояснение." }
+            }
+          }
+        },
+        "note": { "type": "string", "max_length": 180, "description": "Финальная нота под цифрами." }
+      }
+    },
+
+    "03-checklist-2x2": {
+      "id": "03-checklist-2x2",
+      "name": "Checklist 2×2",
+      "group": "C. Списки и подборки",
+      "use_for": "4 пункта-ловушки в сетке 2×2. Перечисление ошибок, признаков, особенностей.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true },
+        "body": { "$ref": "#/common_fields/body", "required": true },
+        "items": {
+          "type": "array",
+          "minItems": 4, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "fields": {
+              "idx": { "type": "string", "pattern": "^\\d{2}$", "description": "Номер 01–04." },
+              "name": { "type": "string", "max_length": 24, "description": "Название пункта." },
+              "desc": { "type": "string", "max_length": 100, "description": "Краткое пояснение." }
+            }
+          }
+        }
+      }
+    },
+
+    "04-compare-bad-good": {
+      "id": "04-compare-bad-good",
+      "name": "Compare · любитель vs системный",
+      "group": "D. Сравнения",
+      "use_for": "Текстовое противопоставление двух подходов. 4–5 пунктов с каждой стороны.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true },
+        "bad": {
+          "type": "object",
+          "fields": {
+            "tag": { "type": "string", "max_length": 16, "description": "Лейбл колонки, например 'Любитель'." },
+            "name": { "type": "string", "max_length": 28, "description": "Подзаголовок колонки." },
+            "items": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "type": "string", "max_length": 60 } }
+          }
+        },
+        "good": {
+          "type": "object",
+          "fields": {
+            "tag": { "type": "string", "max_length": 16, "description": "Лейбл колонки, например 'Системный'." },
+            "name": { "type": "string", "max_length": 28, "description": "Подзаголовок колонки." },
+            "items": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "type": "string", "max_length": 60 } }
+          }
+        }
+      }
+    },
+
+    "05-steps": {
+      "id": "05-steps",
+      "name": "Steps · маршрут",
+      "group": "C. Списки и подборки",
+      "use_for": "3 нумерованных шага. Туториал-роадмап, методология.",
+      "theme": "light",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true },
+        "body": { "$ref": "#/common_fields/body", "required": true },
+        "steps": {
+          "type": "array",
+          "minItems": 3, "maxItems": 3,
+          "items": {
+            "type": "object",
+            "fields": {
+              "idx": { "type": "string", "pattern": "^\\d$", "description": "Номер 1–3." },
+              "name": { "type": "string", "max_length": 28, "description": "Название шага." },
+              "desc": { "type": "string", "max_length": 130, "description": "Описание шага." }
+            }
+          }
+        }
+      }
+    },
+
+    "06-quote": {
+      "id": "06-quote",
+      "name": "Quote · крупная мысль",
+      "group": "E. Цитаты и соц",
+      "use_for": "Слоган, формула, ёмкая мысль. Якорь карусели.",
+      "theme": "dark",
+      "fields": {
+        "quote_html": { "type": "string", "max_length": 140, "required": true, "description": "Текст цитаты. Можно использовать <span class='gold'>...</span> 1–2 раза." },
+        "attribution": { "type": "string", "max_length": 100, "description": "Подпись под цитатой. Обычно '— Правило, которое экономит ...' или имя автора." }
+      }
+    },
+
+    "07-cta": {
+      "id": "07-cta",
+      "name": "CTA · финал",
+      "group": "H. Финал",
+      "use_for": "ВСЕГДА последний слайд карусели. Призыв + кодовое слово + призыв поделиться.",
+      "theme": "cta",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true, "default": "ФИНАЛЬНЫЙ ВЫВОД" },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 100 },
+        "lead": { "$ref": "#/common_fields/lead", "required": true },
+        "cta_word": { "type": "string", "max_length": 16, "required": true, "uppercase": true, "description": "Кодовое слово для подписки. ОДНО, ЗАГЛАВНЫМИ, простое (ПЕРЕХОД, КАРТА, РАЗБОР)." },
+        "cta_desc": { "type": "string", "max_length": 220, "required": true, "description": "Что человек получит, написав кодовое слово." },
+        "share_text": { "type": "string", "max_length": 160, "description": "Призыв поделиться постом." }
+      }
+    },
+
+    "08-split-photo": {
+      "id": "08-split-photo",
+      "name": "Split-photo cover",
+      "group": "A. Обложки",
+      "use_for": "Слева вертикальное фото на всю высоту, справа заголовок. Интервью, кейс конкретного человека.",
+      "theme": "dark",
+      "fields": {
+        "photo": { "type": "string", "format": "url-or-path", "required": true, "description": "Вертикальное фото 540×1350." },
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true },
+        "lead": { "$ref": "#/common_fields/lead", "required": true }
+      }
+    },
+
+    "09-full-bleed": {
+      "id": "09-full-bleed",
+      "name": "Full-bleed hero",
+      "group": "A. Обложки",
+      "use_for": "Фото на весь слайд + glass-карточка снизу. Атмосферная обложка, релиз продукта.",
+      "theme": "dark",
+      "fields": {
+        "background_image": { "type": "string", "format": "url-or-path", "required": true, "description": "Фон 1080×1350." },
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 80 },
+        "lead": { "$ref": "#/common_fields/lead", "required": true, "max_length": 160 }
+      }
+    },
+
+    "10-chart-showcase": {
+      "id": "10-chart-showcase",
+      "name": "Chart-showcase",
+      "group": "F. Образование",
+      "use_for": "Скрин графика крупно + три полосы 'что вижу / что делаю / чего жду'. Технический разбор.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true, "description": "Например 'BTC · 1H · 21 АПР'." },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 80 },
+        "chart_image": { "type": "string", "format": "url-or-path", "required": true, "description": "Скриншот графика 1008×560." },
+        "insights": {
+          "type": "array",
+          "minItems": 3, "maxItems": 3,
+          "items": {
+            "type": "object",
+            "fields": {
+              "label": { "type": "string", "max_length": 16, "description": "'Что вижу', 'Что делаю', 'Чего жду'." },
+              "name": { "type": "string", "max_length": 22, "description": "Краткое название." },
+              "desc": { "type": "string", "max_length": 90, "description": "Подробность." }
+            }
+          }
+        }
+      }
+    },
+
+    "11-tutorial-3-steps": {
+      "id": "11-tutorial-3-steps",
+      "name": "Tutorial · 3 шага со скринами",
+      "group": "F. Образование",
+      "use_for": "Пошаговая инструкция со скриншотами интерфейса.",
+      "theme": "light",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 80 },
+        "steps": {
+          "type": "array",
+          "minItems": 3, "maxItems": 3,
+          "items": {
+            "type": "object",
+            "fields": {
+              "idx": { "type": "string", "pattern": "^\\d$" },
+              "screenshot": { "type": "string", "format": "url-or-path", "required": true, "description": "Скрин шага 360×220." },
+              "name": { "type": "string", "max_length": 28 },
+              "desc": { "type": "string", "max_length": 100 }
+            }
+          }
+        }
+      }
+    },
+
+    "12-tool-roundup": {
+      "id": "12-tool-roundup",
+      "name": "Tool roundup 2×2",
+      "group": "C. Списки и подборки",
+      "use_for": "Подборка 4 инструментов с лого и описанием. Софт, сервисы, источники.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 80 },
+        "tools": {
+          "type": "array",
+          "minItems": 4, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "fields": {
+              "logo": { "type": "string", "format": "url-or-path", "required": true, "description": "Лого 140×140 (квадрат, прозрачный фон или цветной)." },
+              "pill": { "type": "string", "max_length": 14, "description": "Категория, например 'Анализ', 'Чарты'." },
+              "name": { "type": "string", "max_length": 18, "description": "Название инструмента." },
+              "desc": { "type": "string", "max_length": 90, "description": "Однострочное описание." }
+            }
+          }
+        }
+      }
+    },
+
+    "13-news-reaction": {
+      "id": "13-news-reaction",
+      "name": "News-reaction",
+      "group": "G. Новости и комментарии",
+      "use_for": "ОСНОВНОЙ пресет под комментарии новостей AI/финансов. Заголовок + источник + твой разбор.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true, "default": "НОВОСТЬ ДНЯ" },
+        "source_name": { "type": "string", "max_length": 24, "required": true, "description": "Название источника UPPERCASE: BLOOMBERG, REUTERS, ANTHROPIC, ФРС, COINDESK." },
+        "source_date": { "type": "string", "max_length": 16, "required": true, "description": "Дата UPPERCASE: '21 АПР 2026'." },
+        "headline_html": { "type": "string", "max_length": 140, "required": true, "description": "Текст заголовка. Можно <span class='gold'>...</span> 1 раз для ключевого слова." },
+        "your_take_html": { "type": "string", "max_length": 320, "required": true, "description": "Разбор: что это значит. Можно <strong>...</strong> для логических акцентов (не золотое выделение, а bold)." }
+      }
+    },
+
+    "14-concept-map": {
+      "id": "14-concept-map",
+      "name": "Concept-map · explainer",
+      "group": "F. Образование",
+      "use_for": "Объяснение концепции (RAG, опционы, стейкинг, ставка). Центральный термин + 4 связанные карточки.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 80 },
+        "center_term": { "type": "string", "max_length": 14, "required": true, "description": "Центральный термин крупно. Короткое слово/аббревиатура." },
+        "nodes": {
+          "type": "array",
+          "minItems": 4, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "fields": {
+              "position": { "type": "string", "enum": ["tl", "tr", "bl", "br"], "description": "tl=top-left, tr=top-right, bl=bottom-left, br=bottom-right." },
+              "name": { "type": "string", "max_length": 24, "description": "Название узла, например '1 · Запрос'." },
+              "desc": { "type": "string", "max_length": 90 }
+            }
+          }
+        }
+      }
+    },
+
+    "15-x-quote": {
+      "id": "15-x-quote",
+      "name": "X / Twitter цитата",
+      "group": "E. Цитаты и соц",
+      "use_for": "Мок-плашка твита от реального публичного человека + твой разбор. Реакция на пост.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true, "default": "X · ЦИТАТА ДНЯ" },
+        "author": { "type": "string", "max_length": 30, "required": true, "description": "Реальное имя автора, как в Х." },
+        "handle": { "type": "string", "max_length": 22, "required": true, "description": "@handle · дата, например '@sama · 21 апр'." },
+        "avatar": { "type": "string", "format": "url-or-path", "description": "URL аватара 88×88. Опционально — если не задано, рендерится плашка." },
+        "verified": { "type": "boolean", "default": true },
+        "body_html": { "type": "string", "max_length": 240, "required": true, "description": "Текст твита. Можно <span class='gold'>...</span> 1 раз." },
+        "views": { "type": "string", "max_length": 8, "description": "Например '2,4M'." },
+        "reposts": { "type": "string", "max_length": 8, "description": "Например '14K'." },
+        "likes": { "type": "string", "max_length": 8, "description": "Например '89K'." },
+        "your_take_html": { "type": "string", "max_length": 280, "required": true, "description": "Твой разбор твита. Можно <strong>...</strong> для bold-акцентов." }
+      }
+    },
+
+    "16-tg-repost": {
+      "id": "16-tg-repost",
+      "name": "Telegram-репост",
+      "group": "E. Цитаты и соц",
+      "use_for": "Мок сообщения из Telegram-канала + твой разбор. Реакция на пост из тг.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true, "default": "КАНАЛ · РАЗБОР ПОСТА" },
+        "channel_name": { "type": "string", "max_length": 26, "required": true, "description": "Название канала." },
+        "channel_handle": { "type": "string", "max_length": 36, "required": true, "description": "Например '@channelname · 248K подписчиков'." },
+        "channel_logo": { "type": "string", "format": "url-or-path" },
+        "channel_verified": { "type": "boolean", "default": false },
+        "time": { "type": "string", "max_length": 8, "description": "Время публикации, например '14:32'." },
+        "text_html": { "type": "string", "max_length": 240, "required": true, "description": "Текст сообщения. Можно <strong>...</strong>." },
+        "reactions": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "type": "string", "max_length": 12, "description": "Например '🔥 1,2K'." }
+        },
+        "views": { "type": "string", "max_length": 12, "description": "Например '👁 47K'." },
+        "your_take_html": { "type": "string", "max_length": 280, "required": true }
+      }
+    },
+
+    "17-before-after": {
+      "id": "17-before-after",
+      "name": "Before / After",
+      "group": "D. Сравнения",
+      "use_for": "Кейс трансформации: фото до/после с описаниями + summary.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 80 },
+        "before": {
+          "type": "object",
+          "fields": {
+            "photo": { "type": "string", "format": "url-or-path", "required": true, "description": "Фото 'до' 450×450." },
+            "label": { "type": "string", "max_length": 12, "default": "Было" },
+            "name": { "type": "string", "max_length": 18, "description": "Например 'Хаос'." },
+            "desc": { "type": "string", "max_length": 90 }
+          }
+        },
+        "after": {
+          "type": "object",
+          "fields": {
+            "photo": { "type": "string", "format": "url-or-path", "required": true, "description": "Фото 'после' 450×450." },
+            "label": { "type": "string", "max_length": 12, "default": "Стало" },
+            "name": { "type": "string", "max_length": 18, "description": "Например 'Система'." },
+            "desc": { "type": "string", "max_length": 90 }
+          }
+        },
+        "summary_html": { "type": "string", "max_length": 220, "description": "Краткий вывод. Можно <strong>...</strong>." }
+      }
+    },
+
+    "18-kpi-hero": {
+      "id": "18-kpi-hero",
+      "name": "Big KPI hero",
+      "group": "B. Данные и числа",
+      "use_for": "Одно огромное число с контекстом и саб-метриками. Рекордный результат, итог квартала.",
+      "theme": "dark",
+      "fields": {
+        "label": { "type": "string", "max_length": 36, "required": true, "uppercase": true, "description": "Название метрики UPPERCASE: 'ДОХОДНОСТЬ ЗА КВАРТАЛ · Q1 2026'." },
+        "big_number": { "type": "string", "max_length": 8, "required": true, "description": "Главное число. Например '+217%', '$2.4M', '×3.5'. Чем короче — тем сильнее эффект." },
+        "context_html": { "type": "string", "max_length": 220, "required": true, "description": "Объяснение под цифрой. Можно <span class='gold'>...</span>." },
+        "sub_metrics": {
+          "type": "array",
+          "minItems": 3, "maxItems": 3,
+          "items": {
+            "type": "object",
+            "fields": {
+              "value": { "type": "string", "max_length": 8, "description": "Цифра, например '23'." },
+              "label": { "type": "string", "max_length": 14, "description": "Лейбл, например 'СДЕЛОК'." }
+            }
+          }
+        }
+      }
+    },
+
+    "19-testimonial": {
+      "id": "19-testimonial",
+      "name": "Testimonial · отзыв",
+      "group": "E. Цитаты и соц",
+      "use_for": "Отзыв клиента с фото. Соцдоказательство, кейс ученика.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true, "default": "ОТЗЫВ УЧЕНИКА" },
+        "photo": { "type": "string", "format": "url-or-path", "required": true, "description": "Квадратное фото клиента 380×380." },
+        "quote_html": { "type": "string", "max_length": 280, "required": true, "description": "Текст отзыва. Можно <strong>...</strong>." },
+        "name": { "type": "string", "max_length": 24, "required": true, "description": "Имя клиента." },
+        "role": { "type": "string", "max_length": 80, "description": "Роль, город, период." }
+      }
+    },
+
+    "20-timeline": {
+      "id": "20-timeline",
+      "name": "Timeline · хронология",
+      "group": "F. Образование",
+      "use_for": "5 точек на временной линии. История циклов, релизов, эволюции.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 80 },
+        "fill_pct": { "type": "number", "minimum": 0, "maximum": 100, "default": 65, "description": "До какого процента заполнить золотым прогресс-бар таймлайна." },
+        "marks": {
+          "type": "array",
+          "minItems": 5, "maxItems": 5,
+          "items": {
+            "type": "object",
+            "fields": {
+              "date": { "type": "string", "max_length": 10, "description": "Например '2024'." },
+              "event": { "type": "string", "max_length": 22, "description": "Краткое название события." },
+              "desc": { "type": "string", "max_length": 60 },
+              "status": { "type": "string", "enum": ["past", "present", "future"], "default": "past" }
+            }
+          }
+        }
+      }
+    },
+
+    "21-vs": {
+      "id": "21-vs",
+      "name": "Vs · сравнение продуктов",
+      "group": "D. Сравнения",
+      "use_for": "Сравнение двух продуктов/моделей/стратегий. Лого + чек-лист преимуществ с каждой стороны.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "title_html": { "$ref": "#/common_fields/title_html", "required": true, "max_length": 80 },
+        "side_a": {
+          "type": "object",
+          "fields": {
+            "logo": { "type": "string", "format": "url-or-path", "description": "Лого 140×140." },
+            "name": { "type": "string", "max_length": 16, "required": true },
+            "points": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "type": "string", "max_length": 50 } }
+          }
+        },
+        "side_b": {
+          "type": "object",
+          "fields": {
+            "logo": { "type": "string", "format": "url-or-path" },
+            "name": { "type": "string", "max_length": 16, "required": true },
+            "points": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "type": "string", "max_length": 50 } }
+          }
+        }
+      }
+    },
+
+    "22-manifest": {
+      "id": "22-manifest",
+      "name": "Manifest · тезисы",
+      "group": "C. Списки и подборки",
+      "use_for": "4 крупных нумерованных тезиса. Манифест, набор правил, философия.",
+      "theme": "dark",
+      "fields": {
+        "kicker": { "$ref": "#/common_fields/kicker", "required": true },
+        "theses": {
+          "type": "array",
+          "minItems": 4, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "fields": {
+              "idx": { "type": "string", "pattern": "^\\d{2}$", "description": "Номер 01–04." },
+              "text_html": { "type": "string", "max_length": 90, "required": true, "description": "Текст тезиса. <span class='gold'>...</span> 1 раз." }
+            }
+          }
+        },
+        "footer": { "type": "string", "max_length": 36, "description": "Финальная плашка, например 'PRIBYTOK · ПРАВИЛА ИГРЫ'." }
+      }
+    }
+  }
+}
