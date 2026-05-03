@@ -73,7 +73,8 @@ def _sanitize(deck: SlideDeck, catalog: PresetCatalog) -> SlideDeck:
     """Filter unknown preset_ids, ensure last slide is 07-cta."""
     kept = [s for s in deck.slides if catalog.is_known(s.preset_id)]
     if not kept:
-        return deck
+        # Return empty deck if no known presets found
+        return SlideDeck(slides=[])
     # Force last = 07-cta if it's in our known set.
     if catalog.is_known("07-cta") and kept[-1].preset_id != "07-cta":
         cta_seen = next((s for s in kept if s.preset_id == "07-cta"), None)

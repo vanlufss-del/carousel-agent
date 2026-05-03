@@ -1,34 +1,36 @@
-# Secrets
-.env
-.env.local
-*.key
-
-# Python
+```
+# Compiled and build artifacts
+*.pyc
 __pycache__/
-*.py[cod]
-*.egg-info/
+
+# Dependencies
 .venv/
 venv/
-.pytest_cache/
-.ruff_cache/
-
-# Logs / runtime
-*.log
-tmp/
-!tmp/.gitkeep
-
-# Node
 node_modules/
-npm-debug.log*
+*.egg-info/
+build/
+dist/
 
-# Rendered smoke / previews
-pribytok-carousel-skill/pribytok-carousel/output/
-renderer/test-*.json
-renderer/test-*.jpg
-renderer/test-*.png
+# Logs and temp files
+*.log
+*.tmp
+*.swp
 
-# IDE / OS
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
 .vscode/
 .idea/
-.DS_Store
-Thumbs.db
+
+# Coverage
+.coverage
+coverage/
+htmlcov/
+
+# Python cache
+.mypy_cache/
+.pytest_cache/
+```

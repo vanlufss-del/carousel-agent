@@ -61,6 +61,10 @@ async def main() -> None:
         log.info("renderer.ready", **health)
     except Exception as e:  # noqa: BLE001
         log.warning("renderer.health_failed", error=str(e))
+        log.error("bot.startup_aborted", reason="Renderer unavailable")
+        await pipeline.renderer.stop()
+        await bot.session.close()
+        return
 
     if settings.allowed_ids:
         guard = _make_access_guard(settings.allowed_ids)

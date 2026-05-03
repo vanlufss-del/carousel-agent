@@ -130,6 +130,10 @@ async def on_photo(
     supported = []
     skipped = []
     for i in indices:
+        # Safe index access: ensure i-1 is within bounds
+        if i - 1 < 0 or i - 1 >= len(session.deck.slides):
+            skipped.append((i, "out_of_range"))
+            continue
         preset_id = session.deck.slides[i - 1].preset_id
         if preset_id in PRIMARY_IMAGE_FIELD:
             supported.append(i)
